@@ -478,6 +478,97 @@ table.an.vi tr.cur td{background:color-mix(in srgb,var(--fg) 6%,transparent)}
   .startbtns{flex-direction:column-reverse;width:100%}
   .startbtns button{width:100%}
 }
+/* ---- saved estimates ---- */
+.estbtn{background:transparent;color:var(--brand);border:1.5px solid var(--brand);font-weight:600}
+.estbtn:hover{background:color-mix(in srgb,var(--brand) 9%,transparent)}
+.projline{display:flex;gap:8px;align-items:stretch;min-width:0}
+.projline .inwrap{flex:1;min-width:0}
+.projline .estbtn{border-radius:12px;padding:8px 14px}
+.inwrap input[type=text]{text-align:left;font-weight:500;font-variant-numeric:normal}
+#estStatus{color:var(--muted)}
+.startbtns #estSaveBtn{border-radius:6px;text-transform:uppercase;letter-spacing:.06em;font-size:14px;padding:12px 18px}
+.sumProj{margin:8px 0 0;font-size:16px;font-weight:700;color:var(--fg);overflow-wrap:anywhere}
+.sumbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#estimates{position:fixed;inset:0;z-index:40;display:grid;place-items:start center;overflow:auto;background:rgba(10,14,17,.5);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:calc(env(safe-area-inset-top,0px) + 16px) calc(env(safe-area-inset-bottom,0px) + 16px)}
+#estimates .sheet{width:min(740px,100%)}
+.estsave{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--brand) 6%,transparent);border:1px solid color-mix(in srgb,var(--brand) 24%,transparent)}
+.estsec{display:flex;flex-direction:column;gap:10px;min-width:0}
+.estsave .stephd,.estsec .stephd{margin:0}
+.estnow{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.estnow b{color:var(--fg);font-variant-numeric:tabular-nums}
+.estnow .bad{color:var(--warn)}
+.estbtns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+#estSave{background:var(--cta);color:#fff;border-color:transparent;border-radius:6px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;font-size:14px;padding:11px 22px;
+  box-shadow:0 6px 18px color-mix(in srgb,var(--cta) 30%,transparent)}
+#estSave:hover{background:var(--cta-deep)}
+#estSave:disabled,#estDl:disabled{opacity:.45;cursor:not-allowed}
+.estmsg{margin:0;font-size:12.5px;line-height:1.45;color:var(--good)}
+.estmsg:empty{display:none}
+.estmsg.bad{color:var(--warn)}
+.estlist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--field)}
+.estrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:11px 14px}
+.estrow+.estrow{border-top:1px solid var(--line)}
+.estrow.cur{box-shadow:inset 4px 0 0 var(--brand)}
+.estrow.hl{animation:estHl 2.2s ease-out}
+@keyframes estHl{0%,40%{background:color-mix(in srgb,var(--cta) 18%,transparent)}100%{background:transparent}}
+.estinfo{min-width:0;display:flex;flex-direction:column;gap:2px}
+.estinfo>b{font-size:14px;overflow-wrap:anywhere}
+.estinfo .when{font-size:11.5px;color:var(--muted)}
+.estinfo .desc{font-size:12px;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
+.estinfo .tots{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:12px;font-variant-numeric:tabular-nums;margin-top:2px}
+.estinfo .tots .l{color:var(--ch-ink)} .estinfo .tots .r{color:var(--cmp)}
+.estact{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.estact button{padding:6px 11px;font-size:12px}
+.estact .del.arm{background:var(--warn);color:#fff;border-color:transparent;font-weight:600}
+.estempty{padding:18px 16px;font-size:13px;color:var(--muted);text-align:center}
+.estfoot{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media (max-width:560px){ .estrow{grid-template-columns:1fr} .estact{justify-content:flex-start} .projline{flex-direction:column} .estbtns button{flex:1} }
+@media (prefers-reduced-motion:reduce){ .estrow.hl{animation:none;background:color-mix(in srgb,var(--cta) 12%,transparent)} }
+/* ---- sources & methods ---- */
+.cbar-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.srcbtn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);color:var(--band-ink);border:1.5px solid rgba(255,255,255,.6);border-radius:4px;
+  padding:4px 10px 4px 7px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+.srcbtn:hover{background:rgba(255,255,255,.2);color:var(--band-ink)}
+.srcbtn:focus-visible{outline:3px solid rgba(255,255,255,.75);outline-offset:2px}
+.srcbtn svg{width:15px;height:15px;flex:none}
+.linkbtn{background:none;border:0;padding:0;border-radius:0;color:var(--brand);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;white-space:normal}
+.linkbtn:hover{background:none;color:var(--brand-deep)}
+#sources{position:fixed;inset:0;z-index:45;display:grid;place-items:start center;overflow:auto;background:rgba(10,14,17,.5);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:calc(env(safe-area-inset-top,0px) + 16px) calc(env(safe-area-inset-bottom,0px) + 16px)}
+#sources .sheet{width:min(900px,100%)}
+.srcstats{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted)}
+.srcstats b{color:var(--fg);font-size:16px;font-variant-numeric:tabular-nums;margin-right:3px}
+.srcbar{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.srcchips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.srcchips button{padding:6px 11px;font-size:12px}
+.srcchips button[aria-checked="true"]{background:var(--brand);color:var(--on-accent);border-color:transparent;font-weight:600}
+#srcCopy{flex:none}
+#srcLede2:empty{display:none}
+.srcbody{display:flex;flex-direction:column;gap:12px}
+.srcg{border:1px solid var(--line);border-left:4px solid var(--side);border-radius:14px;padding:12px 14px;background:var(--field);display:flex;flex-direction:column;gap:8px;min-width:0}
+.srcg header{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.srcg h3{margin:0;display:flex;align-items:center;gap:8px;font-family:var(--cond);font-size:15px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--side-ink)}
+.srcin{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
+.srcwhat{margin:0;font-size:13px;line-height:1.45;color:var(--fg)}
+.srcdocs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.srcdocs li{padding:8px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px;min-width:0}
+.srct{font-size:13.5px;font-weight:600;overflow-wrap:anywhere}
+.srct a,.srcp a{color:var(--brand);text-decoration:none}
+.srct a:hover,.srcp a:hover{text-decoration:underline}
+.srcdocs .ext{width:11px;height:11px;margin-left:4px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:1.4}
+.srcp{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.srcu{font-size:12.5px;line-height:1.45;color:var(--fg)}
+.srcu b{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:5px}
+.srcasm{font-size:12px;line-height:1.45;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--fg) 4%,transparent);border:1px dashed color-mix(in srgb,var(--fg) 28%,transparent)}
+.srcasm b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.srcasm ul{margin:0;padding-left:16px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:560px){ .srcbar{flex-direction:column} .cbar-r{flex-wrap:nowrap;gap:6px} .cbar-r .tag,.cbar-r .srcbtn{letter-spacing:.07em;padding-left:7px;padding-right:8px} }
 </style>
 
 
@@ -485,7 +576,7 @@ table.an.vi tr.cur td{background:color-mix(in srgb,var(--fg) 6%,transparent)}
 
 <div id="setup" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
   <form class="sheet" id="setupForm" novalidate>
-    <div class="cbar"><div class="wm"><b>Contech</b><span>Engineered Solutions</span></div><div class="tag">CMP Detention · Field Tool</div></div>
+    <div class="cbar"><div class="wm"><b>Contech</b><span>Engineered Solutions</span></div><div class="cbar-r"><button type="button" class="srcbtn" data-src-open title="Where every number in this tool comes from"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2v4.1M8 4.7v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Sources</button><div class="tag">CMP Detention · Field Tool</div></div></div>
     <div>
       <h1 id="setupTitle">Stormwater Storage Comparison</h1>
       <span class="h1rule" aria-hidden="true"></span>
@@ -494,6 +585,11 @@ table.an.vi tr.cur td{background:color-mix(in srgb,var(--fg) 6%,transparent)}
     <section class="step" aria-labelledby="st1">
     <h2 class="stephd" id="st1"><i>1</i>Project<span>Applies to both products</span></h2>
     <div class="fields">
+      <div class="fld wide">
+        <label for="inProj">Project name<span class="lblsub">optional · shows on the summary</span></label>
+        <div class="projline"><div class="inwrap"><input id="inProj" type="text" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="e.g. Mesa Commons · Basin A"></div><button type="button" id="estOpen" class="estbtn" title="Open, download or delete estimates saved on this device">Saved estimates</button></div>
+        <small class="hint2" id="estStatus" aria-live="polite"></small>
+      </div>
       <div class="fld wide">
         <label id="modeLbl">Design for</label>
         <div class="mode" role="radiogroup" aria-labelledby="modeLbl">
@@ -732,6 +828,7 @@ table.an.vi tr.cur td{background:color-mix(in srgb,var(--fg) 6%,transparent)}
         <ul id="assume"></ul>
       </details>
       <div class="startbtns">
+        <button type="button" id="estSaveBtn" class="estbtn" title="Save these inputs to open again later">Save estimate</button>
         <button type="submit" id="startInstant" title="Skip the animation and open the finished comparison">Instant summary</button>
         <button type="submit" id="start" title="Watch both crews build the beds">Start animated comparison</button>
       </div>
@@ -742,10 +839,10 @@ table.an.vi tr.cur td{background:color-mix(in srgb,var(--fg) 6%,transparent)}
 
 <div id="summary" role="dialog" aria-modal="true" aria-labelledby="sumTitle" hidden>
   <div class="sheet wide-sheet">
-    <div class="cbar"><div class="wm"><b>Contech</b><span>Engineered Solutions</span></div><div class="tag">Summary</div></div>
+    <div class="cbar"><div class="wm"><b>Contech</b><span>Engineered Solutions</span></div><div class="cbar-r"><button type="button" class="srcbtn" data-src-open title="Where every number in this tool comes from"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2v4.1M8 4.7v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Sources</button><div class="tag">Summary</div></div></div>
     <div class="an-head">
-      <div><h1 id="sumTitle">Summary comparison</h1><p class="sumMeta" id="sumMeta"></p></div>
-      <button type="button" id="sumClose">Close</button>
+      <div><h1 id="sumTitle">Summary comparison</h1><p class="sumProj" id="sumProj" hidden></p><p class="sumMeta" id="sumMeta"></p></div>
+      <div class="sumbtns"><button type="button" id="sumSave" class="estbtn" title="Save these inputs to open again later">Save estimate</button><button type="button" id="sumClose">Close</button></div>
     </div>
     <div class="score" id="sumScore"></div>
     <p class="verdict" id="sumVerdict"></p>
@@ -753,6 +850,47 @@ table.an.vi tr.cur td{background:color-mix(in srgb,var(--fg) 6%,transparent)}
     <div class="cipsum" id="sumCip" hidden></div>
     <div class="sumacc" id="sumAcc"></div>
     <div class="legend2"><span>✓ marks the advantage on each line</span><span>Bar length shows each product's share of the larger value</span><span>Within 1% counts as even</span></div>
+  </div>
+</div>
+<div id="estimates" role="dialog" aria-modal="true" aria-labelledby="estTitle" hidden>
+  <div class="sheet">
+    <div class="cbar"><div class="wm"><b>Contech</b><span>Engineered Solutions</span></div><div class="tag">Estimates</div></div>
+    <div class="an-head">
+      <div><h1 id="estTitle">Saved estimates</h1><span class="h1rule" aria-hidden="true"></span></div>
+      <button type="button" id="estClose">Close</button>
+    </div>
+    <section class="estsave" aria-labelledby="estSaveHd">
+      <h2 class="stephd" id="estSaveHd">Save this estimate</h2>
+      <div class="fields">
+        <div class="fld"><label for="estName">Estimate name</label><div class="inwrap"><input id="estName" type="text" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="e.g. Mesa Commons · Basin A"></div><small class="hint2" id="estNameHint"></small></div>
+        <div class="fld"><label for="estNotes">Notes<span class="lblsub">optional</span></label><div class="inwrap"><input id="estNotes" type="text" maxlength="200" autocomplete="off" placeholder="Customer, engineer, bid date"></div></div>
+      </div>
+      <p class="estnow" id="estNow"></p>
+      <div class="estbtns"><button type="button" id="estDl" class="estbtn" title="Download these inputs as a file to keep or send">Download file</button><button type="button" id="estSave">Save estimate</button></div>
+      <p class="estmsg" id="estMsg" aria-live="polite"></p>
+    </section>
+    <section class="estsec" aria-labelledby="estListHd">
+      <h2 class="stephd" id="estListHd">Your saved estimates<span id="estCount"></span></h2>
+      <div class="estlist" id="estList"></div>
+      <div class="estfoot"><button type="button" id="estOpenFile" class="estbtn" title="Open an estimate file downloaded from this tool">Open a file</button><button type="button" id="estDlAll" hidden>Download all (backup)</button><input type="file" id="estFile" accept=".json,application/json" hidden></div>
+      <p class="note">Estimates are saved in this browser on this device, and nothing is sent anywhere. Download a file to keep a backup, move an estimate to another device, or send it to a colleague. Loading an estimate puts every input back and recalculates with the current version of the tool; the totals listed here are from when it was saved.</p>
+    </section>
+  </div>
+</div>
+<div id="sources" role="dialog" aria-modal="true" aria-labelledby="srcTitle" hidden>
+  <div class="sheet">
+    <div class="cbar"><div class="wm"><b>Contech</b><span>Engineered Solutions</span></div><div class="tag">Sources</div></div>
+    <div class="an-head">
+      <div><h1 id="srcTitle">Sources &amp; methods</h1><span class="h1rule" aria-hidden="true"></span></div>
+      <button type="button" id="srcClose">Close</button>
+    </div>
+    <p class="lede">Every product number in this tool comes from a public manufacturer or agency document listed here, with what it is used for. Anything a publisher does not give is labeled as an assumption, and every price is a default or budget placeholder you can change.</p>
+    <div class="srcstats" id="srcStats"></div>
+    <div class="srcbar"><div class="srcchips" id="srcChips" role="radiogroup" aria-label="Show sources for"></div><button type="button" id="srcCopy" class="estbtn" title="Copy the list shown to paste into an email">Copy list</button></div>
+    <p class="note" id="srcLede2"></p>
+    <p class="estmsg" id="srcMsg" aria-live="polite"></p>
+    <div class="srcbody" id="srcBody"></div>
+    <p class="note">Source list compiled November 2026. Links open the publisher’s own page in a new tab; if one has moved, search for its title on the publisher’s site. Competitor documents are cited for comparison only; their manufacturers have not reviewed this tool.</p>
   </div>
 </div>
 <div id="voidImpact" role="dialog" aria-modal="true" aria-labelledby="viTitle" hidden>
@@ -3344,6 +3482,7 @@ function readInputs(){
 let pvCache={};
 function preview(){
   syncModeFields();
+  if(estReady) estStatus();
   const {v,err}=readInputs();
   markBestDia();
   $('err').textContent=err; $('start').disabled=$('startInstant').disabled=!!err;
@@ -3429,6 +3568,7 @@ document.querySelectorAll('input[name=mode]').forEach(i=>i.addEventListener('cha
 (function(){ const box=$('shpCells'); if(!box) return; let paint=null, raf=0;
   box.innerHTML=Array.from({length:GRID_N*GRID_N},(_,i)=>`<button type="button" data-i="${i}" aria-label="Cell row ${Math.floor(i/GRID_N)+1}, column ${i%GRID_N+1}"></button>`).join('');
   const sync=()=>box.querySelectorAll('button').forEach(b=>{ b.classList.toggle('on',!!SHP.cells[+b.dataset.i]); b.setAttribute('aria-pressed',String(!!SHP.cells[+b.dataset.i])); });
+  SHP.sync=sync;
   const kick=()=>{ if(!raf) raf=requestAnimationFrame(()=>{ raf=0; preview(); }); };
   const set=b=>{ const i=+b.dataset.i; if(SHP.cells[i]!==paint){ SHP.cells[i]=paint; b.classList.toggle('on',!!paint); b.setAttribute('aria-pressed',String(!!paint)); kick(); } };
   box.addEventListener('pointerdown',e=>{ const b=e.target.closest('button'); if(!b) return; e.preventDefault(); paint=SHP.cells[+b.dataset.i]?0:1; set(b); });
@@ -3500,7 +3640,8 @@ $('assume').innerHTML=[
  'Material can be priced per cf of storage or as a total known price for each product. A total price is spread over the build in the animation, and the summary\'s $ per cf divides it by the storage each bed actually holds.',
  'Excavation and stone are priced per cubic yard (27 cf). Quantities on the counters stay in cubic feet.',
  'Production rates: excavation 2,500 cf/hr and stone 1,800 cf/hr for both crews. Chambers are hand-set at 14/hr and pipe is crane-set at 3 sticks/hr.',
- 'Manifolds, headers, fabric and native backfill above the stone are not included.'
+ 'Manifolds, headers, fabric and native backfill above the stone are not included.',
+ '<b>Where the numbers come from:</b> every product value traces to a public manufacturer or agency document, and anything not published is labeled as an assumption. <button type="button" class="linkbtn" data-src-open>See all sources &amp; methods</button>'
 ].map(s=>`<li>${s}</li>`).join('');
 function rtAssume(k,b){ const t=RTANK[k];
   if(t.mv) return `Greenrise ${k}: ${t.pw}″ × ${t.pl}″ × ${t.h0}″ modules, ${(t.void*100).toFixed(1).replace(/\.0$/,'')}% void (Greenrise spec sheet), stacked ${b.cfgName} = ${b.hIn.toFixed(1)}″; each column holds ${b.perMod.toFixed(2)} cf. ${t.load}; ${t.minCov}″ minimum cover (Greenrise product page)${t.str?`; ${t.str} psi ultimate strength`:''}. Greenrise publishes no maximum stack height, base or side detail, so an ${(t.nMax*t.h0/12).toFixed(1)} ft max stack, 6″ stone base and 12″ side backfill are assumed (confirm with Greenrise); storage counts module voids only. Hand-assembled at ${RT_RATE} modules/hr (assumed).`;
@@ -3661,6 +3802,7 @@ function openSummary(){
     `${params.depth} ft available depth`,`Excavation ${fmtP(params.exc)}/cy`,`Stone ${fmtP(params.stone)}/cy`,(ACCST.use==='det'?'Detention':'Infiltration'),
     `${[W.CH.brand,W.CH.model].filter(Boolean).join(' ')} ${params.chPM==='total'?fmt$(params.chTot)+' total':fmtP(params.ch)+'/cf'}`,`Contech ${W.CM.dia}″ CMP ${params.cmpPM==='total'?fmt$(params.cmpTot)+' total':fmtP(params.cmp)+'/cf'}`,...((params.lv!==POROSITY||params.cv!==POROSITY)?[`Stone voids ${Math.round(params.lv*100)}% / ${Math.round(params.cv*100)}%`]:[]),...(params.ow?[`Overdig ${params.ow} ft/side`]:[]),...(params.sl?[SLOPES[params.sl].split(' (')[0]+' slopes']:[]),...(params.uc?[`${Math.round(params.uc*12)}″ undercut`]:[]),...(W.CH.crate?[`Geotextile ${fmtP(params.geo)}/sf`]:[]),
     new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})].join(' · ');
+  { const pn=$('inProj').value.trim(); $('sumProj').textContent=pn; $('sumProj').hidden=!pn; }
   $('summary').hidden=false;
   try{ $('sumClose').focus({preventScroll:true}); }catch(e){}
 }
@@ -3720,6 +3862,321 @@ document.querySelectorAll('.vbtn').forEach(b=>b.addEventListener('click',openVoi
 document.querySelectorAll('input[name=viMat]').forEach(r=>r.addEventListener('change',openVoidImpact));
 $('viClose').addEventListener('click',()=>{ $('voidImpact').hidden=true; });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('voidImpact').hidden){ e.stopPropagation(); $('voidImpact').hidden=true; } });
+
+/* ================= SAVED ESTIMATES ================= */
+// Estimates are kept in this browser (localStorage) and can be downloaded or opened as .json files to move them between devices or share them.
+// Each input is stored as its raw form value, so loading restores the setup exactly and the tool recalculates; the totals kept with an estimate are a snapshot from save time.
+// Nothing is sent anywhere: no server, no network calls.
+const EST_KEY='contech-storage-comparison/estimates/v1', EST_FORMAT=1, EST_APP='Contech Storage Comparison';
+const EST_FIELDS=['inReq','inL','inW','inDepth','inExc','inStone','inOw','inSlope','inUc','inModel','inLayers','inRT','inTrapH','inCh','inChTot','inGeo','inLVoid','inLBed','inLCov','inLGap','inLSide','inDia','inCType','inCmp','inCmpTot','inCVoid','inCBed','inCCov','inCGap','inCSide','inShL','inShW','inShA','inShCell'];
+const EST_RADIOS=['mode','shp','accUse','chPM','cmpPM'];
+const EST_CELLS=new RegExp('^[01]{'+GRID_N*GRID_N+'}$');
+const ACC_IDS=new Set(Object.values(ACC).flat().concat(ACC_COMMON).map(x=>x.id));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const canon=o=>JSON.stringify(o,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((a,y)=>(a[y]=x[y],a),{}):x);
+const radioVal=n=>{ const r=document.querySelector(`input[name="${n}"]:checked`); return r?r.value:null; };
+const isoOk=s=>typeof s==='string'&&!isNaN(Date.parse(s))?new Date(s).toISOString():null;
+const fmtWhen=iso=>{ const d=new Date(iso); return isNaN(d)?'':d.toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}); };
+const estId=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+const fileSafe=s=>String(s).replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim().slice(0,60)||'Estimate';
+var estCur=null;   // the saved estimate now in the form: {id,name,notes,savedAt,sig}
+let estMem=null;   // in-memory list when this browser blocks storage (private browsing, embedded viewers)
+
+// Keep only known fields, known accessories and plain values; anything else in a file is dropped.
+function estClean(e){
+  if(!e||typeof e!=='object'||!e.state||typeof e.state!=='object') return null;
+  const name=String(e.name==null?'':e.name).replace(/\s+/g,' ').trim().slice(0,80); if(!name) return null;
+  const st=e.state, sf=st.fields&&typeof st.fields==='object'?st.fields:{}, fields={}, radios={};
+  EST_FIELDS.forEach(id=>{ const x=sf[id]; if(x!=null&&(typeof x==='string'||typeof x==='number')) fields[id]=String(x).slice(0,40); });
+  EST_RADIOS.forEach(n=>{ const r=st.radios&&st.radios[n]; if(typeof r==='string'&&/^[\w.-]{1,20}$/.test(r)) radios[n]=r; });
+  const a=st.acc&&typeof st.acc==='object'?st.acc:{};
+  const acc=side=>{ const out={}, src=a[side]; if(src&&typeof src==='object') Object.keys(src).forEach(id=>{ if(!ACC_IDS.has(id)) return;
+      const s=src[id]&&typeof src[id]==='object'?src[id]:{}, r={};
+      if(typeof s.on==='boolean') r.on=s.on;
+      ['qty','price'].forEach(k=>{ if(s[k]!=null&&s[k]!==''){ const x=+s[k]; if(isFinite(x)&&x>=0) r[k]=x; } });
+      if(Object.keys(r).length) out[id]=r; }); return out; };
+  const iso=parseInt(a.iso,10), res=e.result&&typeof e.result==='object'?e.result:null, num=x=>x!=null&&x!==''&&isFinite(+x)?+x:null;
+  const savedAt=isoOk(e.savedAt)||new Date().toISOString();
+  return {id:typeof e.id==='string'&&/^[\w-]{1,40}$/.test(e.id)?e.id:estId(), name, notes:String(e.notes==null?'':e.notes).replace(/\s+/g,' ').trim().slice(0,200),
+    created:isoOk(e.created)||savedAt, savedAt,
+    state:{radios,fields,cells:typeof st.cells==='string'&&EST_CELLS.test(st.cells)?st.cells:null,acc:{iso:isFinite(iso)?Math.min(Math.max(iso,0),20):1,ch:acc('ch'),cmp:acc('cmp')}},
+    result:res?{ch:String(res.ch||'').slice(0,80),cm:String(res.cm||'').slice(0,80),desc:String(res.desc||'').slice(0,200),totCh:num(res.totCh),totCm:num(res.totCm)}:null};
+}
+function estAll(){
+  if(estMem) return estMem.slice();
+  try{ const a=JSON.parse(localStorage.getItem(EST_KEY)||'[]'); return Array.isArray(a)?a.map(estClean).filter(Boolean):[]; }
+  catch(e){ estMem=[]; return []; }
+}
+function estPut(list){   // true when the list is kept in the browser, false when it only lasts until the page closes
+  if(!estMem){ try{ localStorage.setItem(EST_KEY,JSON.stringify(list)); return true; }catch(e){} }
+  estMem=list.slice(); return false;
+}
+function estState(){
+  const fields={}, radios={}; EST_FIELDS.forEach(id=>{ fields[id]=$(id).value; }); EST_RADIOS.forEach(n=>{ radios[n]=radioVal(n); });
+  const cp=o=>JSON.parse(JSON.stringify(o||{}));
+  return {radios,fields,cells:SHP.cells.join(''),acc:{iso:ACCST.iso,ch:cp(ACCST.ch),cmp:cp(ACCST.cmp)}};
+}
+const estSig=st=>{ const c=estClean({name:'x',state:st}); return c?canon(c.state):''; };
+// Totals for the inputs now in the form, the same way the summary works them out
+function estResult(v){
+  const key=layoutKey(v); if(!pvCache[key]){ const l=layouts(v); pvCache[key]={ch:l.CH,cm:l.CM}; }
+  const {ch,cm}=pvCache[key]; if(!ch||!cm) return null;
+  const mat=(S,side)=>(side==='ch'?v.chPM:v.cmpPM)==='total'?(side==='ch'?v.chTot:v.cmpTot):(v.mode==='footprint'?S.storage:v.req)*(side==='ch'?v.ch:v.cmp);
+  const tot=(S,side)=>S.exc*v.exc/27+S.stone*v.stone/27+mat(S,side)+(S.crate?S.geoSF*v.geo:0)+accCost(S,side);
+  return {ch:[ch.brand,v.model].filter(Boolean).join(' '),cm:`Contech ${v.dia}″ ${CMP_TYPES[v.cmpType].name} CMP`,
+    desc:`${v.mode==='footprint'?fpDesc(v):Math.round(v.req).toLocaleString()+' cf required'} · ${v.depth} ft deep · ${ACCST.use==='det'?'Detention':'Infiltration'}`,
+    totCh:tot(ch,'ch'),totCm:tot(cm,'cmp')};
+}
+// Put a saved state back into the form. Product first, so its defaults and option lists are in place before the saved values go on top.
+function estApply(st){
+  const r=st.radios||{}, f=st.fields||{}, skipped=[];
+  const hasOpt=(el,val)=>[...el.options].some(o=>o.value===val);
+  EST_RADIOS.forEach(n=>{ const el=r[n]&&document.querySelector(`input[name="${n}"][value="${CSS.escape(r[n])}"]`); if(el) el.checked=true; });
+  if(f.inModel!=null){ if(hasOpt(inputs.model,f.inModel)) inputs.model.value=f.inModel; else skipped.push(f.inModel); }
+  applyLeftDefaults();
+  if(f.inDia!=null){ if(hasOpt(inputs.dia,f.inDia)) inputs.dia.value=f.inDia; else skipped.push(f.inDia+'″ CMP'); }
+  applyCmpDefaults();
+  EST_FIELDS.forEach(id=>{ if(id==='inModel'||id==='inDia'||f[id]==null) return; const el=$(id);
+    if(el.tagName==='SELECT'){ if(hasOpt(el,f[id])) el.value=f[id]; } else el.value=f[id]; });
+  if(st.cells){ SHP.cells=st.cells.split('').map(Number); if(SHP.sync) SHP.sync(); }
+  const a=st.acc||{}; ACCST.use=radioVal('accUse')||'inf'; ACCST.iso=a.iso!=null?a.iso:1; $('inIso').value=ACCST.iso;
+  ACCST.ch=JSON.parse(JSON.stringify(a.ch||{})); ACCST.cmp=JSON.parse(JSON.stringify(a.cmp||{}));
+  ['ch','cmp'].forEach(s=>{ const tot=radioVal(s+'PM')==='total'; $('wrap'+s+'Cf').hidden=tot; $('wrap'+s+'Tot').hidden=!tot; });
+  return skipped;
+}
+let estNote='';   // one-off line under the project name, e.g. after loading
+function estStatus(){
+  const el=$('estStatus'); if(!el) return;
+  let t=estNote;
+  if(!t&&estCur){ const same=estSig(estState())===estCur.sig&&$('inProj').value.trim()===estCur.name;
+    t=same?`Saved as “${estCur.name}” · ${fmtWhen(estCur.savedAt)}`:`Changed since “${estCur.name}” was saved. Save again to keep the changes.`; }
+  el.textContent=t;
+  const n=estAll().length; $('estOpen').textContent=n?`Saved estimates (${n})`:'Saved estimates';
+}
+function estMsg(t,bad){ const m=$('estMsg'); m.textContent=t||''; m.classList.toggle('bad',!!bad); }
+function estNameHint(){
+  const nm=$('estName').value.trim().toLowerCase(), hit=nm&&estAll().find(e=>e.name.toLowerCase()===nm);
+  $('estNameHint').textContent=hit?`Saving replaces “${hit.name}” (saved ${fmtWhen(hit.savedAt)}).`:'';
+}
+function estRender(hl){
+  const list=estAll().sort((a,b)=>b.savedAt.localeCompare(a.savedAt)), cur=estCur&&estCur.id;
+  $('estCount').textContent=list.length?`${list.length} on this device`:'';
+  $('estList').innerHTML=list.length?list.map(e=>{ const r=e.result;
+    return `<div class="estrow${e.id===cur?' cur':''}${e.id===hl?' hl':''}" data-id="${esc(e.id)}">
+      <div class="estinfo"><b>${esc(e.name)}</b><span class="when">Saved ${esc(fmtWhen(e.savedAt))}${e.id===cur?' · open now':''}</span>${e.notes?`<span class="desc">${esc(e.notes)}</span>`:''}${r?`<span class="desc">${esc(r.desc)}</span>
+        <span class="tots"><span class="l">${esc(r.ch)}${r.totCh!=null?' <b>'+fmt$(r.totCh)+'</b>':''}</span><span class="r">${esc(r.cm)}${r.totCm!=null?' <b>'+fmt$(r.totCm)+'</b>':''}</span></span>`:''}</div>
+      <div class="estact"><button type="button" class="estbtn" data-act="load" aria-label="Load ${esc(e.name)}">Load</button><button type="button" data-act="dl" aria-label="Download ${esc(e.name)} as a file">Download</button><button type="button" class="del" data-act="del" aria-label="Delete ${esc(e.name)}">Delete</button></div></div>`; }).join('')
+    :'<div class="estempty">No saved estimates yet. Save the one above, or open a file a colleague sent you.</div>';
+  $('estDlAll').hidden=list.length<2;
+  estStatus();
+}
+function estDownload(list,fname){
+  const blob=new Blob([JSON.stringify({app:EST_APP,format:EST_FORMAT,exported:new Date().toISOString(),estimates:list},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download=fname; a.rel='noopener';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+let estCheck={v:null,err:''}, estOpener=null;
+function openEst(focusList){
+  estOpener=document.activeElement;
+  const {v,err}=readInputs(); estCheck={v,err};
+  const res=err?null:estResult(v); estCheck.res=res;
+  const proj=$('inProj').value.trim();
+  $('estName').value=proj||(estCur&&estCur.name)||(res?`${v.model} vs ${v.dia}″ CMP · ${v.mode==='footprint'?fpDesc(v):Math.round(v.req).toLocaleString()+' cf'}`:'');
+  $('estNotes').value=estCur&&(!proj||proj===estCur.name)?estCur.notes||'':'';
+  $('estNow').innerHTML=err?`<span class="bad">Fix this in the inputs before saving: ${esc(err)}</span>`
+    :res?`Saves every input on the setup screen: <b>${esc(res.ch)}</b> vs <b>${esc(res.cm)}</b> · ${esc(res.desc)}. Totals now <b>${fmt$(res.totCh)}</b> vs <b>${fmt$(res.totCm)}</b>.`
+    :'<span class="bad">One of the products does not fit these inputs, so there is nothing to save yet.</span>';
+  $('estSave').disabled=$('estDl').disabled=!!err||!res;
+  estMsg(''); estNameHint(); estRender();
+  $('estimates').hidden=false;
+  setTimeout(()=>{ try{ if(focusList){ const b=$('estList').querySelector('[data-act=load]'); (b||$('estOpenFile')).focus({preventScroll:true}); }
+    else { $('estName').focus({preventScroll:true}); $('estName').select(); } }catch(e){} },30);
+}
+function closeEst(){ $('estimates').hidden=true; try{ if(estOpener&&estOpener.focus&&!estOpener.closest('[hidden]')) estOpener.focus({preventScroll:true}); }catch(e){} }
+function estBuild(){   // the current form as an estimate object, or null with a message
+  const name=$('estName').value.replace(/\s+/g,' ').trim().slice(0,80);
+  if(!name){ estMsg('Give the estimate a name first.',true); $('estName').focus(); return null; }
+  if(estCheck.err||!estCheck.res) return null;
+  const now=new Date().toISOString();
+  return estClean({id:estId(),name,notes:$('estNotes').value,created:now,savedAt:now,state:estState(),result:estCheck.res});
+}
+function estSave(){
+  const e=estBuild(); if(!e) return;
+  const list=estAll(), i=list.findIndex(x=>x.name.toLowerCase()===e.name.toLowerCase());
+  if(i>=0){ e.id=list[i].id; e.created=list[i].created; list[i]=e; } else list.push(e);
+  const kept=estPut(list);
+  estCur={id:e.id,name:e.name,notes:e.notes,savedAt:e.savedAt,sig:estSig(estState())}; estNote='';
+  $('inProj').value=e.name;
+  estRender(e.id); estNameHint(); $('estNameHint').textContent='';
+  estMsg(kept?`${i>=0?'Updated':'Saved'} “${e.name}” on this device. Download a file to move it to another device or send it to a colleague.`
+    :`This browser isn't keeping saved data (private browsing or storage turned off), so “${e.name}” lasts only until this page closes. Download a file to keep it.`,!kept);
+}
+function estLoad(id,how){
+  const e=estAll().find(x=>x.id===id); if(!e) return;
+  const skipped=estApply(e.state); $('inProj').value=e.name;
+  ['summary','analysis','voidImpact','estimates'].forEach(k=>{ $(k).hidden=true; });
+  estNote=`${how==='file'?'Opened':'Loaded'} “${e.name}” (saved ${fmtWhen(e.savedAt)}). Review the inputs, then start the comparison or open the instant summary.`
+    +(skipped.length?` Not in this version of the tool, so left as before: ${skipped.join(', ')}.`:'');
+  if($('setup').hidden) openSetup(); else preview();
+  estCur={id:e.id,name:e.name,notes:e.notes,savedAt:e.savedAt,sig:estSig(estState())};
+  estStatus();
+  try{ $('setupForm').scrollIntoView({block:'start'}); $('setup').scrollTop=0; }catch(err){}
+}
+function estImport(file){
+  if(!file) return;
+  if(file.size>2e6){ estMsg('That file is too large to be a saved estimate.',true); return; }
+  const rd=new FileReader();
+  rd.onload=()=>{ let data; try{ data=JSON.parse(String(rd.result)); }catch(err){ estMsg('That file is not a saved estimate from this tool.',true); return; }
+    const src=Array.isArray(data)?data:data&&Array.isArray(data.estimates)?data.estimates:[data];
+    const got=src.slice(0,500).map(estClean).filter(Boolean);
+    if(!got.length){ estMsg('No estimates found in that file.',true); return; }
+    const list=estAll();
+    got.forEach(e=>{ const i=list.findIndex(x=>x.id===e.id);
+      if(i>=0){ list[i]=e; return; }
+      if(list.some(x=>x.name.toLowerCase()===e.name.toLowerCase())) e.name=(e.name.slice(0,68)+' (from file)');
+      list.push(e); });
+    const kept=estPut(list);
+    if(got.length===1){ estLoad(got[0].id,'file'); if(!kept){ estNote+=' This browser is not keeping saved data, so download a file to keep changes.'; estStatus(); } return; }
+    estRender(); estMsg(`Added ${got.length} estimates from the file.`+(kept?'':' This browser is not keeping saved data, so they last only until this page closes.'),!kept); };
+  rd.onerror=()=>estMsg('Could not read that file.',true);
+  rd.readAsText(file);
+}
+$('estOpen').addEventListener('click',()=>openEst(true));
+$('estSaveBtn').addEventListener('click',()=>openEst(false));
+$('sumSave').addEventListener('click',()=>openEst(false));
+$('estClose').addEventListener('click',closeEst);
+$('estSave').addEventListener('click',estSave);
+$('estDl').addEventListener('click',()=>{ const e=estBuild(); if(!e) return; estDownload([e],`${fileSafe(e.name)} - Contech estimate.json`); estMsg(`Downloaded “${e.name}” as a file.`); });
+$('estDlAll').addEventListener('click',()=>{ const l=estAll(); if(l.length) estDownload(l,`Contech saved estimates ${new Date().toISOString().slice(0,10)}.json`); });
+$('estOpenFile').addEventListener('click',()=>$('estFile').click());
+$('estFile').addEventListener('change',e=>{ estImport(e.target.files&&e.target.files[0]); e.target.value=''; });
+$('estName').addEventListener('input',estNameHint);
+$('estName').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); estSave(); } });
+$('inProj').addEventListener('input',()=>{ estNote=''; estStatus(); });
+$('inProj').addEventListener('keydown',e=>{ if(e.key==='Enter') e.preventDefault(); });
+$('setupForm').addEventListener('submit',()=>{ estNote=''; });
+$('setupForm').addEventListener('input',e=>{ if(e.target!==$('inProj')&&estNote){ estNote=''; estStatus(); } });
+$('estList').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]'); if(!b) return; const id=b.closest('.estrow').dataset.id, act=b.dataset.act;
+  if(act==='load') estLoad(id);
+  else if(act==='dl'){ const x=estAll().find(y=>y.id===id); if(x) estDownload([x],`${fileSafe(x.name)} - Contech estimate.json`); }
+  else if(act==='del'){
+    if(!b.classList.contains('arm')){ b.classList.add('arm'); b.textContent='Confirm delete'; setTimeout(()=>{ if(b.isConnected){ b.classList.remove('arm'); b.textContent='Delete'; } },4000); return; }
+    const list=estAll(), x=list.find(y=>y.id===id); estPut(list.filter(y=>y.id!==id));
+    if(estCur&&estCur.id===id){ estCur=null; estNote=''; }
+    estRender(); estMsg(x?`Deleted “${x.name}”.`:'');
+  }
+});
+window.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('estimates').hidden){ e.stopPropagation(); closeEst(); } },true);
+var estReady=true;
+estStatus();
+
+/* ================= SOURCES & METHODS ================= */
+// Every public document the tool's numbers come from, grouped by product, with what each one is used for.
+// Values no publisher gives are listed separately as assumptions. Keep this in step with 02-product-specs-and-sources.md.
+const SRC_GROUPS=[
+  {id:'stormtech',name:'ADS StormTech chambers',side:'ch',
+   what:'Chamber sizes and storage for all seven models, end caps, stone below and above, row spacing, perimeter stone, cover limits, and the StormTech accessories.',
+   docs:[
+    {t:'StormTech product pages and design manuals',p:'ADS',k:'Manufacturer site',u:'https://www.adspipe.com/',use:'Width, height, installed length and storage per chamber and end cap; minimum and maximum cover for each model.'},
+    {t:'StormTech MC-7200 installation guide',p:'ADS',k:'Installation guide',u:'https://adspipe.com/resources/documents/A37D0B72-056D-4A09-872F15BF5274E2A0',use:'Stone foundation and stone above, minimum row spacing, 12″ perimeter stone, and 601T non-woven fabric around the stone.'},
+    {t:'MC-7200 StormTech Isolator Row Plus profile',p:'ADS',k:'Detail drawing',u:'https://assets.adspipe.com/m/43222cd2cd24af53/original/MC-7200-StormTech-Isolator-Row-Plus-Profile.pdf?download=1',use:'Isolator Row Plus woven fabric, the inlet manhole with weir, and the inspection port detail.'}],
+   asm:['Hand-setting rates: 14/hr MC-7200, 18/hr MC-4500, 16/hr MC-3500, 30/hr DC-780 and SC-740, 40/hr SC-310, 45/hr SC-160LP.','Two inspection ports per Isolator Row; chambers per pallet are approximate.']},
+  {id:'aquabox',name:'ADS AquaBox',side:'ch',
+   what:'Module size, void ratio, storage per stack, layer limits, stone and cover.',
+   docs:[
+    {t:'AquaBox product page and standard cross section',p:'ADS',k:'Product page',u:'https://www.adspipe.com/water-management-solutions/detention-infiltration/aquabox',use:'29.5″ × 29.5″ modules, 31.5″ per full stack, 96% void, 15.24 cf per stack, 0.5 to 3 layers, 6″ stone base and above, 18″ minimum and 6.5 ft maximum cover.'}],
+   asm:['12″ perimeter stone and hand assembly at 40 stacks/hr.','Liner, ports and pipe boots follow the R-Tank installation guide, since ADS gives no AquaBox counts.']},
+  {id:'rtank',name:'ACF R-Tank (HD, SD, UD, XD)',side:'ch',
+   what:'Module sizes and heights, void ratio, cover limits, base and perimeter, and the crate accessories.',
+   docs:[
+    {t:'R-Tank stormwater modules',p:'Ferguson Waterworks / ACF Environmental',k:'Product page and brochure',u:'https://www.fergusonwaterworks.com/campaign/r-tank-stormwater-modules/',use:'Plan size and every stack height for each model, 95% void (XD 90%), and minimum and maximum cover for HS-20 loading.'},
+    {t:'R-Tank installation guide',p:'Ferguson Waterworks / ACF Environmental',k:'Installation guide',u:'https://www.fergusonwaterworks.com/wp-content/uploads/2022/11/Install-RTank-Installation-Guide-March-2023-Reduced.pdf',use:'3″ free-draining base, 2 ft perimeter, liner placed before the modules, 12″ inspection and maintenance ports, and pipe boot kits.'}],
+   asm:['Hand-set at 30 modules/hr.','Port counts: 1 inspection port per 2,500 sf and 1 maintenance port per 5,000 sf, at least 2 of each (the guide leaves counts to the plans).']},
+  {id:'modvault',name:'Greenrise MODvault',side:'ch',
+   what:'Module size and heights, void ratio, HS-20 cover and strength.',
+   docs:[
+    {t:'MODvault underground detention',p:'Greenrise',k:'Product page',u:'https://greenrise.com/environmental-products-supply/underground-detention/underground-detention-solutions/',use:'22.64″ × 22.64″ modules, SD/HD and Mini heights, void ratios and minimum cover.'},
+    {t:'MODvault SD spec sheet',p:'Greenrise',k:'Spec sheet',u:'https://greenrise.com/wp-content/uploads/2026/10/GR_Poduct-MODvault-SD.pdf',use:'SD height, 95% void, 18″ HS-20 cover and ultimate strength.'},
+    {t:'MODvault HD spec sheet',p:'Greenrise',k:'Spec sheet',u:'https://greenrise.com/wp-content/uploads/2026/10/GR_Poduct-MODvault-HD.pdf',use:'HD height, 93.9% void, 12″ HS-20 cover and ultimate strength.'},
+    {t:'MODvault Mini SD spec sheet',p:'Greenrise',k:'Spec sheet',u:'https://greenrise.com/wp-content/uploads/2026/01/GRT-MODvault-MiniSD-Spec-Sheet_Dec2025.pdf',use:'Mini SD height, 92.3% void, 12″ HS-20 cover and ultimate strength.'}],
+   asm:['Greenrise publishes no maximum stack height, base or side detail: 8.2 ft maximum stack, 6″ stone base and 12″ side backfill are assumed.','Hand-set at 30 modules/hr per layer; crate accessories follow the R-Tank installation guide.']},
+  {id:'stormtrap',name:'StormTrap',side:'ch',
+   what:'Module plan and inside heights, base and foundation extension, joints, and the StormTrap accessories.',
+   docs:[
+    {t:'StormTrap products',p:'StormTrap',k:'Product page',u:'https://stormtrap.com/products/',use:'SingleTrap and DoubleTrap inside heights and the 2,350 × 4,000 mm module plan.'},
+    {t:'SingleTrap installation guide',p:'Humes (StormTrap licensee)',k:'Installation guide',u:'https://www.humes.com.au/sites/humes/files/documents/hu-stormtrap-singletrap-installation-guide_0.pdf',use:'6″ stone base, foundation extension past the modules, ¾″ joints, joint tape, base slab or strip footings, perimeter mastic, access openings and epoxy pipe connections.'}],
+   asm:['Storage is taken as 90% of module plan × inside height (the legs take the rest); 8″ slabs as shown on StormTrap drawings.','Crane-set at 4 pieces/hr; access openings 2 + 1 per 5,000 sf.']},
+  {id:'cip',name:'Cast-in-place concrete pipe (Blu-Cor · MAG 620)',side:'ch',
+   what:'Wall thickness, trench shape, construction and curing rules, production rate, and the cure-before-traffic estimate.',
+   docs:[
+    {t:'Standard details, Section 620 amendment',p:'City of Mesa, AZ',k:'Agency standard',u:'https://www.mesaaz.gov/files/assets/public/v/1/business-development/engineering/standarddetails/2023-mesa-standard-details.pdf',use:'Wall = ID/12 + 1″, pipe cast against undisturbed soil for the bottom 210°, 3,000 psi before final backfill, 7 days of humid curing, construction joints with No. 4 dowels, and wall probes and cores.'},
+    {t:'MAG Specifications for Public Works Construction, 2026',p:'Maricopa Association of Governments',k:'Agency standard',u:'https://azmag.gov/Portals/0/Documents/MagContent/2026-MAG-Specifications-for-Public-Works-Construction.pdf',use:'Section 620, cast-in-place concrete pipe. Its rules are applied as adopted in Mesa’s amendment above.'},
+    {t:'Arizona CIPCP detail sheets',p:'MAG Standard Specifications and Details Committee',k:'Draft details',u:'https://azmag.gov/Portals/0/Committee-Meetings/2024/SSDC/ARIZONA-CIPCP-DETAIL-SHEETS.pdf',use:'Trench and cover details. Not yet checked against the tool, so cover and trench spacing stay assumptions below.'},
+    {t:'ACI 346, Specification for cast-in-place nonreinforced concrete pipe',p:'American Concrete Institute',k:'Industry standard (paid, not linked)',u:'',use:'Referenced by Section 620; the basis for checking cover below 3 ft.'},
+    {t:'Slipformed 84″ storm drain (Munn, 1989)',p:'Transportation Research Board',k:'Field report',u:'https://trid.trb.org/View/295813',use:'Production of 300–350 ft per day, the basis for 325 lf per day per slipform spread.'},
+    {t:'Transportation Research Record 1415: CIPCP field performance',p:'Transportation Research Board',k:'Research paper',u:'https://onlinepubs.trb.org/Onlinepubs/trr/1993/1415/1415-006.pdf',use:'Field data showing backfill usually starts 2–3 days after casting.'},
+    {t:'Approved concrete mix designs, 2025–2026',p:'City of Phoenix',k:'Agency list',u:'https://www.phoenix.gov/content/dam/phoenix/streetssite/documents/materials-lab/2025-2026-ApprovedConcreteMixDesigns-04212026.pdf',use:'MAG concrete classes; Class A as a 3,000 psi mix, behind the 7-day typical cure and the 3- to 28-day range.'},
+    {t:'Blu-Cor resources',p:'Blu-Cor',k:'Installer site',u:'https://blucor.com/index.php/resources',use:'How slip-formed pipe is built and used for storm drains in Arizona.',more:[['Cast-in-place pipe projects','https://www.blucor.com/index.php/cipp']]},
+    {t:'Other agencies’ cast-in-place pipe standards',p:'Sacramento County SP-36 · City of Lodi 6-63 · City of Elk Grove Section 36',k:'Agency standards',u:'https://development.saccounty.gov/content/dam/cd/cmid/docs/archive/2024/SP-36.pdf',use:'Cross-checks on trench shape, wall thickness and construction practice.',more:[['City of Lodi 6-63','https://www.lodi.gov/DocumentCenter/View/4956/6-63-Cast-in-Place-Concrete-Pipe'],['Elk Grove Section 36','https://www.elkgrovecity.org/sites/default/files/city-files/Departments/Public%20Works/construction-spec/section-36-020907.pdf']]}],
+   asm:['36″ cover, ½ OD of undisturbed soil between trenches (3 ft minimum), runs no longer than 1,600 ft. Confirm against the MAG detail sheets and the contractor’s layout.','325 lf per day per spread; the animation uses the 72-hour best case to 3,000 psi.','Manholes 2 + 1 per 2 runs, 2 end bulkheads and 1 junction per run, 1 construction joint per day.']},
+  {id:'contech',name:'Contech CMP',side:'cmp',
+   what:'Barrel spacing, bedding, side stone, cover by diameter, layout, and the CMP accessories.',
+   docs:[
+    {t:'CMP detention design guide',p:'Contech Engineered Solutions',k:'Design guide',u:'https://www.conteches.com/media/f02gg1vo/cmp-detention-design-guide.pdf',use:'Barrel spacing (12″ up to 24″ diameter, D/2 to 72″, 36″ above), minimum cover by diameter, single-manifold header layout, and internal weir plates for outlet control.'},
+    {t:'CMP detention installation guide',p:'Contech Engineered Solutions',k:'Installation guide',u:'https://www.conteches.com/media/pwqixt2f/cmp-detention-installation-guide.pdf',use:'4–6″ bedding, 12″ stone at the sides and ends, coupling bands at every joint, access risers with a protection slab, non-woven trench fabric, and crown membrane where deicing salts are used.'}],
+   asm:['Crane-set at 3 twenty-foot sticks/hr.','Risers 2 + 1 per 2 runs and 2 bulkheads per run (the guides give no spacing).']},
+  {id:'general',name:'Earthwork, stone and pricing',side:'',asmLabel:'Defaults and assumptions, not from a published source',
+   what:'Excavation side slopes, stone voids, production rates and every default price.',
+   docs:[
+    {t:'29 CFR 1926 Subpart P, Appendix B: Sloping and benching',p:'OSHA',k:'Federal regulation',u:'https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926SubpartPAppB',use:'Overdig side slope choices: ¾H:1V for Type A, 1H:1V for Type B and 1½H:1V for Type C soil.'}],
+   asm:['Prices you can change: excavation $20.25/cy, stone $30/cy, material $7/cf (comparable) and $8/cf (CMP). Enter local numbers for a real bid.','Stone voids default to 40% for both products (clean crushed stone is usually 30–45%).','Geotextile $0.30/sf from bulk 8 oz Class 2 non-woven pricing (about $0.24–0.40/sf), plus 10% for laps.','Production for both crews: excavation 2,500 cf/hr and stone 1,800 cf/hr.','Every accessory unit price is a budget placeholder to replace with a quote.']}
+];
+const srcGroupOf=m=>isCIP(m)?'cip':m==='AquaBox'?'aquabox':isMV(m)?'modvault':RTANK[m]?'rtank':isTrap(m)?'stormtrap':'stormtech';
+const srcLinks=g=>g.docs.reduce((a,d)=>a+(d.u?1:0)+(d.more?d.more.length:0),0);
+let srcFilter='this', srcOpener=null;
+function srcVisible(){ const m=inputs.model.value, here=new Set([srcGroupOf(m),'contech','general']);
+  return {here,list:SRC_GROUPS.filter(g=>srcFilter==='all'||(srcFilter==='this'?here.has(g.id):g.id===srcFilter))}; }
+function srcRender(){
+  const {here,list}=srcVisible(), m=inputs.model.value;
+  const ext='<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2H2v8h8V7.5M7 2h3v3M10 2 5.5 6.5"/></svg>';
+  const chips=[['this','This comparison'],['all','All sources']].concat(SRC_GROUPS.map(g=>[g.id,g.name.replace(/ \(.*\)$/,'').replace(' (Blu-Cor · MAG 620)','')]));
+  $('srcChips').innerHTML=chips.map(([id,l])=>`<button type="button" role="radio" aria-checked="${srcFilter===id}" data-f="${id}">${esc(l)}</button>`).join('');
+  $('srcLede2').textContent=srcFilter==='this'?`Showing the sources behind this comparison: ${[SRC_GROUPS.find(g=>g.id===srcGroupOf(m)).name.replace(/ \(.*\)$/,''),'Contech CMP','earthwork and pricing'].join(', ')}.`:'';
+  $('srcBody').innerHTML=list.map(g=>`<section class="srcg" style="--side:${g.side==='ch'?'var(--ch);--side-ink:var(--ch-ink)':g.side==='cmp'?'var(--cmp);--side-ink:var(--cmp)':'var(--muted);--side-ink:var(--fg)'}" aria-labelledby="srcg-${g.id}">
+    <header><h3 id="srcg-${g.id}"><span class="swatch"></span>${esc(g.name)}</h3>${here.has(g.id)&&srcFilter!=='this'?'<span class="srcin">In this comparison</span>':''}</header>
+    <p class="srcwhat">${esc(g.what)}</p>
+    <ol class="srcdocs">${g.docs.map(d=>`<li>
+      <div class="srct">${d.u?`<a href="${esc(d.u)}" target="_blank" rel="noopener noreferrer">${esc(d.t)}${ext}<span class="sr-only"> (opens in a new tab)</span></a>`:`<span>${esc(d.t)}</span>`}</div>
+      <div class="srcp">${esc(d.p)} · ${esc(d.k)}${(d.more||[]).map(([l,u])=>` · <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)}${ext}</a>`).join('')}</div>
+      <div class="srcu"><b>Used for</b> ${esc(d.use)}</div></li>`).join('')}</ol>
+    ${g.asm&&g.asm.length?`<div class="srcasm"><b>${esc(g.asmLabel||'Assumed, not published')}</b><ul>${g.asm.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>`:''}
+  </section>`).join('');
+}
+function srcText(){
+  const {list}=srcVisible();
+  return 'Contech Stormwater Storage Comparison: sources and assumptions\n\n'+list.map(g=>g.name.toUpperCase()+'\n'+g.what+'\n'
+    +g.docs.map(d=>`- ${d.t} (${d.p}). Used for: ${d.use}${d.u?'\n  '+d.u:''}${(d.more||[]).map(([l,u])=>`\n  ${l}: ${u}`).join('')}`).join('\n')
+    +(g.asm&&g.asm.length?'\n  '+(g.asmLabel||'Assumed, not published')+':\n'+g.asm.map(a=>'  * '+a).join('\n'):'')).join('\n\n')
+    +'\n\nAccessory unit prices are budget placeholders; replace them with quotes.';
+}
+function openSources(){
+  srcOpener=document.activeElement; srcFilter='this'; srcRender(); $('srcMsg').textContent='';
+  const docs=SRC_GROUPS.reduce((a,g)=>a+srcLinks(g)+g.docs.filter(d=>!d.u).length,0), pubs=new Set(SRC_GROUPS.flatMap(g=>g.docs.flatMap(d=>d.p.split(' · ').map(x=>x.split(' (')[0].replace(/ (SP-36|6-63|Section 36)$/,''))))).size;
+  $('srcStats').innerHTML=`<span><b>${docs}</b> documents</span><span><b>${pubs}</b> publishers</span><span><b>${SRC_GROUPS.reduce((a,g)=>a+g.asm.length,0)}</b> assumptions, labeled</span>`;
+  $('sources').hidden=false; $('sources').scrollTop=0;
+  setTimeout(()=>{ try{ $('srcClose').focus({preventScroll:true}); }catch(e){} },30);
+}
+function closeSources(){ $('sources').hidden=true; try{ if(srcOpener&&srcOpener.focus&&!srcOpener.closest('[hidden]')) srcOpener.focus({preventScroll:true}); }catch(e){} }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-src-open]'); if(b){ e.preventDefault(); openSources(); } });
+$('srcClose').addEventListener('click',closeSources);
+$('srcChips').addEventListener('click',e=>{ const b=e.target.closest('button[data-f]'); if(!b) return; srcFilter=b.dataset.f; srcRender(); $('srcMsg').textContent='';
+  try{ $('srcChips').querySelector(`[data-f="${srcFilter}"]`).focus({preventScroll:true}); }catch(err){} });
+$('srcCopy').addEventListener('click',()=>{ const t=srcText(), done=()=>{ $('srcMsg').textContent='Copied. Paste it into an email or a submittal.'; };
+  const fallback=()=>{ const ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;opacity:0;top:0;left:0';
+    document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(err){} ta.remove(); if(ok) done(); else $('srcMsg').textContent='Copy is blocked in this browser. Select the text and copy it instead.'; };
+  if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(done,fallback); else fallback(); });
+window.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('sources').hidden){ e.stopPropagation(); closeSources(); } },true);
 
 /* ================= LOOP ================= */
 let lastClock=performance.now()/1000;
