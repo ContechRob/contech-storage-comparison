@@ -569,6 +569,44 @@ table.an.vi tr.cur td{background:color-mix(in srgb,var(--fg) 6%,transparent)}
 .srcasm ul{margin:0;padding-left:16px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:560px){ .srcbar{flex-direction:column} .cbar-r{flex-wrap:nowrap;gap:6px} .cbar-r .tag,.cbar-r .srcbtn{letter-spacing:.07em;padding-left:7px;padding-right:8px} }
+/* ---- cost guide by state ---- */
+.cgrow{display:flex;justify-content:flex-end;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-top:-2px}
+.cgbtn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 12px 5px 9px;border-radius:999px;
+  border:1.5px solid var(--brand);background:color-mix(in srgb,var(--brand) 8%,transparent);color:var(--brand)}
+.cgbtn:hover{background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand)}
+.cgbtn svg{width:14px;height:14px;flex:none}
+#cgNote{flex:1 1 220px;text-align:right}
+#costGuide{position:fixed;inset:0;z-index:45;display:grid;place-items:start center;overflow:auto;background:rgba(10,14,17,.5);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:calc(env(safe-area-inset-top,0px) + 16px) calc(env(safe-area-inset-bottom,0px) + 16px)}
+#costGuide{grid-template-columns:minmax(0,1fr)}
+#costGuide .sheet{width:min(860px,100%);min-width:0;justify-self:center}
+.cgpick{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.cgpick .fld{flex:1;min-width:220px;max-width:420px}
+.cgcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cgcard{border-radius:16px;padding:14px 16px;border:1px solid var(--line);border-top:4px solid var(--brand);background:var(--field);display:flex;flex-direction:column;gap:6px;min-width:0}
+.cgcard h3{margin:0;font-family:var(--cond);font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.cgbig{font-family:var(--cond);font-size:34px;font-weight:800;line-height:1.05;color:var(--fg);font-variant-numeric:tabular-nums}
+.cgbig small{font-family:var(--body);font-size:13px;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:0}
+.cgrng{font-size:13px;font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums}
+.cgwhy{font-size:12px;color:var(--muted);line-height:1.45}
+.cgcur{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cgcard button{align-self:flex-start;margin-top:2px}
+.cgacts{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+#cgUseBoth{background:var(--cta);color:#fff;border-color:transparent;border-radius:6px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;font-size:14px;padding:11px 20px;
+  box-shadow:0 6px 18px color-mix(in srgb,var(--cta) 30%,transparent)}
+#cgUseBoth:hover{background:var(--cta-deep)}
+table.an.cgt{min-width:560px}
+table.an.cgt td{white-space:normal}
+table.an.cgt td .delta{letter-spacing:.04em}
+.cgmeth ul{font-size:12px;line-height:1.5}
+.cgmeth a{color:var(--brand)}
+@media (max-width:640px){ .cgcards{grid-template-columns:1fr} .cgrow{justify-content:flex-start} #cgNote{text-align:left} .cgacts button{width:100%} }
+/* ---- per-chamber pricing (StormTech) ---- */
+#chPMseg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#chPMseg label{line-height:1.25;display:flex;align-items:center;justify-content:center}
+.unitwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 </style>
 
 
@@ -653,6 +691,7 @@ table.an.vi tr.cur td{background:color-mix(in srgb,var(--fg) 6%,transparent)}
             <div class="inwrap"><span>$</span><input id="inStone" type="number" inputmode="decimal" min="0" step="1" value="30"><span>/cy</span></div>
           </div>
         </div>
+        <div class="cgrow"><span class="hint2" id="cgNote" aria-live="polite"></span><button type="button" class="cgbtn" id="cgOpen" title="Suggested excavation and stone costs by state, from public federal data"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.6A5 5 0 0 0 3 6.4C3 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.8" fill="currentColor"/></svg>Suggested costs by state</button></div>
         <div class="userow">
           <span class="qolbl" id="useLbl">System use</span>
           <div class="pmseg useseg" role="radiogroup" aria-labelledby="useLbl"><label><input type="radio" name="accUse" value="inf" checked>Infiltration</label><label><input type="radio" name="accUse" value="det">Detention</label></div>
@@ -705,12 +744,17 @@ table.an.vi tr.cur td{background:color-mix(in srgb,var(--fg) 6%,transparent)}
         </div>
         <div class="fld wide">
           <label id="lblchPM">Material price<span class="lblsub" id="lblChMat">MC-7200</span></label>
-          <div class="pmseg" role="radiogroup" aria-labelledby="lblchPM">
+          <div class="pmseg" id="chPMseg" role="radiogroup" aria-labelledby="lblchPM">
             <label><input type="radio" name="chPM" value="cf" checked>Per cf of storage</label>
             <label><input type="radio" name="chPM" value="total">Total known price</label>
+            <label id="pmUnitL"><input type="radio" name="chPM" value="unit">Per chamber + end cap</label>
           </div>
           <div class="inwrap" id="wrapchCf"><span>$</span><input id="inCh" type="number" inputmode="decimal" min="0" step="0.25" value="7.00" aria-label="Material price per cf of storage"><span>/cf</span></div>
           <div class="inwrap" id="wrapchTot" hidden><span>$</span><input id="inChTot" type="number" inputmode="decimal" min="0" step="1000" aria-label="Total known material price"><span>total</span></div>
+          <div class="unitwrap" id="wrapchUnit" hidden>
+            <div class="inwrap"><span>$</span><input id="inChUnit" type="number" inputmode="decimal" min="0" step="5" aria-label="Price per chamber"><span>/chamber</span></div>
+            <div class="inwrap"><span>$</span><input id="inCapUnit" type="number" inputmode="decimal" min="0" step="5" aria-label="Price per end cap"><span>/end cap</span></div>
+          </div>
           <small class="hint2" id="hchMat"></small>
         </div>
         <div class="fld wide" id="fldGeo" hidden>
@@ -891,6 +935,24 @@ table.an.vi tr.cur td{background:color-mix(in srgb,var(--fg) 6%,transparent)}
     <p class="estmsg" id="srcMsg" aria-live="polite"></p>
     <div class="srcbody" id="srcBody"></div>
     <p class="note">Source list compiled November 2026. Links open the publisher’s own page in a new tab; if one has moved, search for its title on the publisher’s site. Competitor documents are cited for comparison only; their manufacturers have not reviewed this tool.</p>
+  </div>
+</div>
+<div id="costGuide" role="dialog" aria-modal="true" aria-labelledby="cgTitle" hidden>
+  <div class="sheet">
+    <div class="cbar"><div class="wm"><b>Contech</b><span>Engineered Solutions</span></div><div class="tag">Cost guide</div></div>
+    <div class="an-head">
+      <div><h1 id="cgTitle">Excavation &amp; stone cost guide</h1><span class="h1rule" aria-hidden="true"></span></div>
+      <button type="button" id="cgClose">Close</button>
+    </div>
+    <p class="lede">Starting points for the two earthwork prices by state, worked out from public federal data. A local contractor or supplier quote is always better; use these until you have one.</p>
+    <div class="cgpick"><div class="fld"><label for="cgState">Project state</label><div class="inwrap"><select id="cgState"></select></div></div></div>
+    <div class="cgcards" id="cgCards"></div>
+    <div class="cgacts"><button type="button" id="cgUseBoth">Use both</button></div>
+    <div class="tablewrap"><table class="an cgt">
+      <thead><tr><th>Region (Census division)</th><th class="num">Quarry price</th><th class="num">Stone, delivered</th><th class="num">Excavation</th></tr></thead>
+      <tbody id="cgBody"></tbody>
+    </table></div>
+    <details class="cgmeth"><summary>How these are worked out</summary><ul id="cgMeth"></ul></details>
   </div>
 </div>
 <div id="voidImpact" role="dialog" aria-modal="true" aria-labelledby="viTitle" hidden>
@@ -2106,6 +2168,16 @@ const CHAMBERS={
   'SC-160LP':{W:25, H:12,L:85.4,stor:6.85, above:6, below:4,gap:0,cap:2.65,capW:25,capStor:0,   rate:45,pal:50,crew:2,minInst:15.0}
 };
 let CHM='MC-7200';
+// Per-chamber pricing defaults (budget placeholders set by Contech P&A, Dec 2026): MC-7200 $950 per chamber and $90 per end cap.
+// Other StormTech models are scaled by bare chamber storage relative to the MC-7200 (ADS published storage per chamber).
+// Chambers round to $5, end caps to $1. Replace with a quote.
+const UNIT_BASE={model:'MC-7200',ch:950,cap:90};
+var unitEdited=false;
+function unitDefaults(m){ const k=CHAMBERS[m].stor/CHAMBERS[UNIT_BASE.model].stor;
+  return {ch:Math.max(5,Math.round(UNIT_BASE.ch*k/5)*5),cap:Math.max(1,Math.round(UNIT_BASE.cap*k))}; }
+function setUnitDefaults(force){ const m=inputs.model.value; if(!CHAMBERS[m]||(unitEdited&&!force)) return; const d=unitDefaults(m); inputs.chUnit.value=d.ch; inputs.capUnit.value=d.cap; }
+function unitMat(S,p){ return S.n*p.chUnit+(S.pieces-S.n)*p.capUnit; }
+function syncChPM(){ const r=document.querySelector('input[name=chPM]:checked'), m=r?r.value:'cf'; $('wrapchCf').hidden=m!=='cf'; $('wrapchTot').hidden=m!=='total'; $('wrapchUnit').hidden=m!=='unit'; }
 // Minimum / maximum cover (inches) from the top of the chamber, per ADS StormTech design manuals and cross sections (to bottom of flexible pavement)
 const CH_COVER={'MC-7200':{min:24,max:84},'MC-4500':{min:24,max:84},'MC-3500':{min:24,max:96},'DC-780':{min:18,max:144},'SC-740':{min:18,max:96},'SC-310':{min:18,max:96},'SC-160LP':{min:14,max:120}};
 // Bedding and cover in ft; null means use the product's spec default
@@ -3403,8 +3475,8 @@ function ledger(side,S,t,matPrice,st,installName){
 }
 const geoCost=S=>S.crate?S.geoSF*params.geo:0;
 // Material: price per cf of storage, or a known total price for the whole system
-const matCost=(S,side)=>(side==='ch'?params.chPM:params.cmpPM)==='total'?(side==='ch'?params.chTot:params.cmpTot):storageBasis(S)*(side==='ch'?params.ch:params.cmp);
-const matDesc=side=>(side==='ch'?params.chPM:params.cmpPM)==='total'?'total price':fmtP(side==='ch'?params.ch:params.cmp)+'/cf';
+const matCost=(S,side)=>side==='ch'&&params.chPM==='unit'&&S.kind==='chamber'?unitMat(S,params):(side==='ch'?params.chPM:params.cmpPM)==='total'?(side==='ch'?params.chTot:params.cmpTot):storageBasis(S)*(side==='ch'?params.ch:params.cmp);
+const matDesc=side=>side==='ch'&&params.chPM==='unit'?fmt$(params.chUnit)+'/chamber + '+fmt$(params.capUnit)+'/end cap':(side==='ch'?params.chPM:params.cmpPM)==='total'?'total price':fmtP(side==='ch'?params.ch:params.cmp)+'/cf';
 const finalTotal=(S,side)=>S.exc*params.exc/27+S.stone*params.stone/27+matCost(S,side)+geoCost(S)+accCost(S,side);
 
 function setLabels(){
@@ -3412,7 +3484,7 @@ function setLabels(){
     $('excL-'+s).textContent='Cost @ '+fmtP(params.exc)+'/cy';
     $('stL-'+s).textContent='Cost @ '+fmtP(params.stone)+'/cy';
   });
-  $('matL-ch').textContent=params.chPM==='total'?'Material · total price':'Material @ '+fmtP(params.ch)+'/cf';
+  $('matL-ch').textContent=params.chPM==='unit'?'Material @ '+fmt$(params.chUnit)+'/chamber':params.chPM==='total'?'Material · total price':'Material @ '+fmtP(params.ch)+'/cf';
   $('matL-cmp').textContent=params.cmpPM==='total'?'Material · total price':'Material @ '+fmtP(params.cmp)+'/cf';
   const CH=W.CH, CM=W.CM;
   $('chName').textContent=[CH.brand,CH.model].filter(Boolean).join(' ')+(CH.kind==='cip'?' cast in place':CH.kind==='trap'?' '+fmtFtIn(CH.trapH):CH.rt?' · '+CH.cfgName:CH.kind==='box'?' · '+CH.layers+' layer'+(CH.layers===1?'':'s'):'');
@@ -3429,7 +3501,7 @@ function setLabels(){
 }
 
 /* ================= SETUP SHEET ================= */
-const inputs={lv:$('inLVoid'),cv:$('inCVoid'),chTot:$('inChTot'),cmpTot:$('inCmpTot'),lg:$('inLGap'),le:$('inLSide'),cg:$('inCGap'),ce:$('inCSide'),ow:$('inOw'),sl:$('inSlope'),uc:$('inUc'),geo:$('inGeo'),ctype:$('inCType'),rtN:$('inRT'),lb:$('inLBed'),lc:$('inLCov'),cb:$('inCBed'),cc:$('inCCov'),layers:$('inLayers'),trapH:$('inTrapH'),model:$('inModel'),dia:$('inDia'),req:$('inReq'),fpL:$('inL'),fpW:$('inW'),depth:$('inDepth'),ch:$('inCh'),cmp:$('inCmp'),exc:$('inExc'),stone:$('inStone')};
+const inputs={chUnit:$('inChUnit'),capUnit:$('inCapUnit'),lv:$('inLVoid'),cv:$('inCVoid'),chTot:$('inChTot'),cmpTot:$('inCmpTot'),lg:$('inLGap'),le:$('inLSide'),cg:$('inCGap'),ce:$('inCSide'),ow:$('inOw'),sl:$('inSlope'),uc:$('inUc'),geo:$('inGeo'),ctype:$('inCType'),rtN:$('inRT'),lb:$('inLBed'),lc:$('inLCov'),cb:$('inCBed'),cc:$('inCCov'),layers:$('inLayers'),trapH:$('inTrapH'),model:$('inModel'),dia:$('inDia'),req:$('inReq'),fpL:$('inL'),fpW:$('inW'),depth:$('inDepth'),ch:$('inCh'),cmp:$('inCmp'),exc:$('inExc'),stone:$('inStone')};
 function readInputs(){
   const v={}; let err='';
   for(const k in inputs){ const n=parseFloat(inputs[k].value); v[k]=n; }
@@ -3476,6 +3548,7 @@ function readInputs(){
   else if(isCrate(v.model)&&(!isFinite(v.geo)||v.geo<0)) err='Geotextile price must be zero or more.';
   else if(['ch','cmp','exc','stone'].some(k=>!isFinite(v[k])||v[k]<0)) err='Prices must be zero or more.';
   else if(v.chPM==='total'&&(!isFinite(v.chTot)||v.chTot<0)) err=`Enter a total ${v.model} material price.`;
+  else if(v.chPM==='unit'&&(!CHAMBERS[v.model]||![v.chUnit,v.capUnit].every(x=>isFinite(x)&&x>=0))) err=`Enter the ${v.model} price per chamber and per end cap.`;
   else if(v.cmpPM==='total'&&(!isFinite(v.cmpTot)||v.cmpTot<0)) err='Enter a total Contech CMP material price.';
   return {v,err};
 }
@@ -3493,6 +3566,7 @@ function preview(){
   if(!ch||!cm){ $('err').textContent=`${!ch?v.model:'The Contech CMP'} does not fit in this footprint. Make the shape larger or its legs wider.`; $('start').disabled=$('startInstant').disabled=true; return; }
   { const bCh=v.mode==='footprint'?ch.storage:v.req, bCm=v.mode==='footprint'?cm.storage:v.req;
     $('hchMat').textContent=v.chPM==='total'?`≈ $${(v.chTot/ch.storage).toFixed(2)} per cf of installed storage (${Math.round(ch.storage).toLocaleString()} cf)`:`≈ ${fmt$(bCh*v.ch)} for ${Math.round(bCh).toLocaleString()} cf${isCIP(v.model)?` · ≈ $${Math.round(v.ch*Math.PI*(cipD(v.model)/24)**2)}/lf of pipe`:''}`;
+    if(v.chPM==='unit'&&ch.kind==='chamber'){ const caps=ch.pieces-ch.n, tm=unitMat(ch,v); $('hchMat').textContent=`${ch.n.toLocaleString()} chambers × ${fmt$(v.chUnit)} + ${caps.toLocaleString()} end caps × ${fmt$(v.capUnit)} = ${fmt$(tm)} ≈ $${(tm/ch.storage).toFixed(2)} per cf installed. Budget defaults: MC-7200 $950 per chamber and $90 per end cap, scaled to other models by chamber storage. Replace with a quote.`; }
     $('hcmpMat').textContent=v.cmpPM==='total'?`≈ $${(v.cmpTot/cm.storage).toFixed(2)} per cf of installed storage (${Math.round(cm.storage).toLocaleString()} cf)`:`≈ ${fmt$(bCm*v.cmp)} for ${Math.round(bCm).toLocaleString()} cf`; }
   if(ch.n>(ch.kind==='box'?40000:12000)){ $('err').textContent=`That needs ${ch.n.toLocaleString()} ${v.model} chambers, too many to animate. Choose a larger chamber or less storage.`; $('start').disabled=$('startInstant').disabled=true; }
   $('pvChT').textContent=v.model+' bed'; $('lblChMat').textContent=v.model;
@@ -3598,6 +3672,8 @@ $('inIso').addEventListener('change',e=>{ const x=parseInt(e.target.value,10); A
   }
   preview(); })));
 function applyLeftDefaults(){ const m=inputs.model.value, s=leftSpec(m), sp=spacingSpec(m); inputs.lb.value=s.bed; inputs.lc.value=s.cov; inputs.lg.value=sp.gap; inputs.le.value=sp.side;
+  unitEdited=false; setUnitDefaults(true); $('pmUnitL').hidden=!CHAMBERS[m];
+  if(!CHAMBERS[m]&&document.querySelector('input[name=chPM]:checked').value==='unit'){ document.querySelector('input[name=chPM][value=cf]').checked=true; syncChPM(); }
   if(isRT(m)) inputs.rtN.innerHTML='<option value="">Tallest that fits the depth</option>'+Array.from({length:RTANK[m].nMax},(_,i)=>`<option value="${i+1}">${rtName(m,i+1)} · ${rtH(m,i+1).toFixed(1)}″ · ${(rtBed(1,1,9,m,i+1).perMod).toFixed(2)} cf each</option>`).join(''); }
 function applyCmpDefaults(){ const d=parseInt(inputs.dia.value,10), s=cmpSpec(d); inputs.cb.value=s.bed; inputs.cc.value=s.cov; inputs.cg.value=Math.round(cmpGap(d)*12); inputs.ce.value=12; }
 inputs.model.addEventListener('change',()=>{ applyLeftDefaults(); preview(); });
@@ -3800,7 +3876,7 @@ function openSummary(){
   $('sumVerdict').innerHTML=`<b>${leadCh?nCh:nCm}</b> costs <b>${fmt$(d)}</b> less (${pct.toFixed(1)}%). <b>${CM.area<CH.area?nCm:nCh}</b> uses <b>${Math.round(ad).toLocaleString()} sf</b> less land. <b>${CM.t4<CH.t4?nCm:nCh}</b> finishes <b>${Math.abs(CH.t4-CM.t4).toFixed(1)} crew-hrs</b> sooner.`;
   $('sumMeta').textContent=[params.mode==='footprint'?`${fpDesc(params)}`:`${Math.round(params.req).toLocaleString()} cf required`,
     `${params.depth} ft available depth`,`Excavation ${fmtP(params.exc)}/cy`,`Stone ${fmtP(params.stone)}/cy`,(ACCST.use==='det'?'Detention':'Infiltration'),
-    `${[W.CH.brand,W.CH.model].filter(Boolean).join(' ')} ${params.chPM==='total'?fmt$(params.chTot)+' total':fmtP(params.ch)+'/cf'}`,`Contech ${W.CM.dia}″ CMP ${params.cmpPM==='total'?fmt$(params.cmpTot)+' total':fmtP(params.cmp)+'/cf'}`,...((params.lv!==POROSITY||params.cv!==POROSITY)?[`Stone voids ${Math.round(params.lv*100)}% / ${Math.round(params.cv*100)}%`]:[]),...(params.ow?[`Overdig ${params.ow} ft/side`]:[]),...(params.sl?[SLOPES[params.sl].split(' (')[0]+' slopes']:[]),...(params.uc?[`${Math.round(params.uc*12)}″ undercut`]:[]),...(W.CH.crate?[`Geotextile ${fmtP(params.geo)}/sf`]:[]),
+    `${[W.CH.brand,W.CH.model].filter(Boolean).join(' ')} ${params.chPM==='unit'?fmt$(params.chUnit)+'/chamber + '+fmt$(params.capUnit)+'/end cap':params.chPM==='total'?fmt$(params.chTot)+' total':fmtP(params.ch)+'/cf'}`,`Contech ${W.CM.dia}″ CMP ${params.cmpPM==='total'?fmt$(params.cmpTot)+' total':fmtP(params.cmp)+'/cf'}`,...((params.lv!==POROSITY||params.cv!==POROSITY)?[`Stone voids ${Math.round(params.lv*100)}% / ${Math.round(params.cv*100)}%`]:[]),...(params.ow?[`Overdig ${params.ow} ft/side`]:[]),...(params.sl?[SLOPES[params.sl].split(' (')[0]+' slopes']:[]),...(params.uc?[`${Math.round(params.uc*12)}″ undercut`]:[]),...(W.CH.crate?[`Geotextile ${fmtP(params.geo)}/sf`]:[]),
     new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})].join(' · ');
   { const pn=$('inProj').value.trim(); $('sumProj').textContent=pn; $('sumProj').hidden=!pn; }
   $('summary').hidden=false;
@@ -3823,7 +3899,7 @@ function openVoidImpact(){
   const pset=new Set([top]); for(let q=top-(top%2);q>=20;q-=2) pset.add(q);
   [v.lv,v.cv].forEach(x=>{ const q=Math.round(x*100); if(q>=20&&q<=top) pset.add(q); });
   const pcts=[...pset].sort((a,b)=>b-a);
-  const matOf=(S,side,R)=>{ const basis=v.mode==='footprint'?S.storage:v.req;
+  const matOf=(S,side,R)=>{ if(side==='ch'&&v.chPM==='unit'&&S.kind==='chamber') return unitMat(S,v); const basis=v.mode==='footprint'?S.storage:v.req;
     let m=(side==='ch'?v.chPM:v.cmpPM)==='total'?(side==='ch'?v.chTot:v.cmpTot):basis*(side==='ch'?v.ch:v.cmp);
     if(scale){ const m0=(side==='ch'?v.chPM:v.cmpPM)==='total'?(side==='ch'?v.chTot:v.cmpTot):(v.mode==='footprint'?R.storage:v.req)*(side==='ch'?v.ch:v.cmp); m=m0*S.prodVol/R.prodVol; }
     return m; };
@@ -3868,7 +3944,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('voidImpact').h
 // Each input is stored as its raw form value, so loading restores the setup exactly and the tool recalculates; the totals kept with an estimate are a snapshot from save time.
 // Nothing is sent anywhere: no server, no network calls.
 const EST_KEY='contech-storage-comparison/estimates/v1', EST_FORMAT=1, EST_APP='Contech Storage Comparison';
-const EST_FIELDS=['inReq','inL','inW','inDepth','inExc','inStone','inOw','inSlope','inUc','inModel','inLayers','inRT','inTrapH','inCh','inChTot','inGeo','inLVoid','inLBed','inLCov','inLGap','inLSide','inDia','inCType','inCmp','inCmpTot','inCVoid','inCBed','inCCov','inCGap','inCSide','inShL','inShW','inShA','inShCell'];
+const EST_FIELDS=['inReq','inL','inW','inDepth','inExc','inStone','inOw','inSlope','inUc','inModel','inLayers','inRT','inTrapH','inCh','inChTot','inChUnit','inCapUnit','inGeo','inLVoid','inLBed','inLCov','inLGap','inLSide','inDia','inCType','inCmp','inCmpTot','inCVoid','inCBed','inCCov','inCGap','inCSide','inShL','inShW','inShA','inShCell'];
 const EST_RADIOS=['mode','shp','accUse','chPM','cmpPM'];
 const EST_CELLS=new RegExp('^[01]{'+GRID_N*GRID_N+'}$');
 const ACC_IDS=new Set(Object.values(ACC).flat().concat(ACC_COMMON).map(x=>x.id));
@@ -3921,7 +3997,7 @@ const estSig=st=>{ const c=estClean({name:'x',state:st}); return c?canon(c.state
 function estResult(v){
   const key=layoutKey(v); if(!pvCache[key]){ const l=layouts(v); pvCache[key]={ch:l.CH,cm:l.CM}; }
   const {ch,cm}=pvCache[key]; if(!ch||!cm) return null;
-  const mat=(S,side)=>(side==='ch'?v.chPM:v.cmpPM)==='total'?(side==='ch'?v.chTot:v.cmpTot):(v.mode==='footprint'?S.storage:v.req)*(side==='ch'?v.ch:v.cmp);
+  const mat=(S,side)=>side==='ch'&&v.chPM==='unit'&&S.kind==='chamber'?unitMat(S,v):(side==='ch'?v.chPM:v.cmpPM)==='total'?(side==='ch'?v.chTot:v.cmpTot):(v.mode==='footprint'?S.storage:v.req)*(side==='ch'?v.ch:v.cmp);
   const tot=(S,side)=>S.exc*v.exc/27+S.stone*v.stone/27+mat(S,side)+(S.crate?S.geoSF*v.geo:0)+accCost(S,side);
   return {ch:[ch.brand,v.model].filter(Boolean).join(' '),cm:`Contech ${v.dia}″ ${CMP_TYPES[v.cmpType].name} CMP`,
     desc:`${v.mode==='footprint'?fpDesc(v):Math.round(v.req).toLocaleString()+' cf required'} · ${v.depth} ft deep · ${ACCST.use==='det'?'Detention':'Infiltration'}`,
@@ -3942,6 +4018,7 @@ function estApply(st){
   const a=st.acc||{}; ACCST.use=radioVal('accUse')||'inf'; ACCST.iso=a.iso!=null?a.iso:1; $('inIso').value=ACCST.iso;
   ACCST.ch=JSON.parse(JSON.stringify(a.ch||{})); ACCST.cmp=JSON.parse(JSON.stringify(a.cmp||{}));
   ['ch','cmp'].forEach(s=>{ const tot=radioVal(s+'PM')==='total'; $('wrap'+s+'Cf').hidden=tot; $('wrap'+s+'Tot').hidden=!tot; });
+  syncChPM(); unitEdited=f.inChUnit!=null;
   return skipped;
 }
 let estNote='';   // one-off line under the project name, e.g. after loading
@@ -4013,7 +4090,7 @@ function estSave(){
 }
 function estLoad(id,how){
   const e=estAll().find(x=>x.id===id); if(!e) return;
-  const skipped=estApply(e.state); $('inProj').value=e.name;
+  const skipped=estApply(e.state); $('inProj').value=e.name; $('cgNote').textContent='';
   ['summary','analysis','voidImpact','estimates'].forEach(k=>{ $(k).hidden=true; });
   estNote=`${how==='file'?'Opened':'Loaded'} “${e.name}” (saved ${fmtWhen(e.savedAt)}). Review the inputs, then start the comparison or open the instant summary.`
     +(skipped.length?` Not in this version of the tool, so left as before: ${skipped.join(', ')}.`:'');
@@ -4081,7 +4158,7 @@ const SRC_GROUPS=[
     {t:'StormTech product pages and design manuals',p:'ADS',k:'Manufacturer site',u:'https://www.adspipe.com/',use:'Width, height, installed length and storage per chamber and end cap; minimum and maximum cover for each model.'},
     {t:'StormTech MC-7200 installation guide',p:'ADS',k:'Installation guide',u:'https://adspipe.com/resources/documents/A37D0B72-056D-4A09-872F15BF5274E2A0',use:'Stone foundation and stone above, minimum row spacing, 12″ perimeter stone, and 601T non-woven fabric around the stone.'},
     {t:'MC-7200 StormTech Isolator Row Plus profile',p:'ADS',k:'Detail drawing',u:'https://assets.adspipe.com/m/43222cd2cd24af53/original/MC-7200-StormTech-Isolator-Row-Plus-Profile.pdf?download=1',use:'Isolator Row Plus woven fabric, the inlet manhole with weir, and the inspection port detail.'}],
-   asm:['Hand-setting rates: 14/hr MC-7200, 18/hr MC-4500, 16/hr MC-3500, 30/hr DC-780 and SC-740, 40/hr SC-310, 45/hr SC-160LP.','Two inspection ports per Isolator Row; chambers per pallet are approximate.']},
+   asm:['Hand-setting rates: 14/hr MC-7200, 18/hr MC-4500, 16/hr MC-3500, 30/hr DC-780 and SC-740, 40/hr SC-310, 45/hr SC-160LP.','Two inspection ports per Isolator Row; chambers per pallet are approximate.','Per-chamber pricing defaults (budget placeholders set by Contech): $950 per chamber and $90 per end cap for the MC-7200; other models scaled by bare chamber storage.']},
   {id:'aquabox',name:'ADS AquaBox',side:'ch',
    what:'Module size, void ratio, storage per stack, layer limits, stone and cover.',
    docs:[
@@ -4127,10 +4204,13 @@ const SRC_GROUPS=[
     {t:'CMP detention installation guide',p:'Contech Engineered Solutions',k:'Installation guide',u:'https://www.conteches.com/media/pwqixt2f/cmp-detention-installation-guide.pdf',use:'4–6″ bedding, 12″ stone at the sides and ends, coupling bands at every joint, access risers with a protection slab, non-woven trench fabric, and crown membrane where deicing salts are used.'}],
    asm:['Crane-set at 3 twenty-foot sticks/hr.','Risers 2 + 1 per 2 runs and 2 bulkheads per run (the guides give no spacing).']},
   {id:'general',name:'Earthwork, stone and pricing',side:'',asmLabel:'Defaults and assumptions, not from a published source',
-   what:'Excavation side slopes, stone voids, production rates and every default price.',
+   what:'Excavation side slopes, stone voids, production rates, every default price, and the cost guide by state.',
    docs:[
-    {t:'29 CFR 1926 Subpart P, Appendix B: Sloping and benching',p:'OSHA',k:'Federal regulation',u:'https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926SubpartPAppB',use:'Overdig side slope choices: ¾H:1V for Type A, 1H:1V for Type B and 1½H:1V for Type C soil.'}],
-   asm:['Prices you can change: excavation $20.25/cy, stone $30/cy, material $7/cf (comparable) and $8/cf (CMP). Enter local numbers for a real bid.','Stone voids default to 40% for both products (clean crushed stone is usually 30–45%).','Geotextile $0.30/sf from bulk 8 oz Class 2 non-woven pricing (about $0.24–0.40/sf), plus 10% for laps.','Production for both crews: excavation 2,500 cf/hr and stone 1,800 cf/hr.','Every accessory unit price is a budget placeholder to replace with a quote.']}
+    {t:'29 CFR 1926 Subpart P, Appendix B: Sloping and benching',p:'OSHA',k:'Federal regulation',u:'https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926SubpartPAppB',use:'Overdig side slope choices: ¾H:1V for Type A, 1H:1V for Type B and 1½H:1V for Type C soil.'},
+    {t:'Crushed stone and sand and gravel in the fourth quarter 2025 (Mineral Industry Surveys)',p:'U.S. Geological Survey',k:'Federal statistics',u:'https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-2025q4-conag.pdf',use:'Crushed stone value and tonnage for 2025 by Census region: the quarry price behind the stone numbers in the cost guide.'},
+    {t:'Regional Price Parities by state, all items',p:'U.S. Bureau of Economic Analysis, via FRED',k:'Federal statistics',u:'https://fred.stlouisfed.org/release/tables?rid=403&eid=233639',use:'Each state’s 2025 price level relative to the U.S., used to scale the excavation price in the cost guide.'},
+    {t:'Conversion factors for construction materials and common minerals',p:'New Mexico Energy, Minerals and Natural Resources Department',k:'Agency table',u:'https://www.emnrd.nm.gov/mmd/wp-content/uploads/sites/5/ConvFctrs.pdf',use:'1.3 short tons per cubic yard for limestone, used to turn quarry prices per ton into prices per cubic yard.'}],
+   asm:['Prices you can change: excavation $20.25/cy, stone $30/cy, material $7/cf (comparable) and $8/cf (CMP). Enter local numbers for a real bid.','Stone voids default to 40% for both products (clean crushed stone is usually 30–45%).','Geotextile $0.30/sf from bulk 8 oz Class 2 non-woven pricing (about $0.24–0.40/sf), plus 10% for laps.','Production for both crews: excavation 2,500 cf/hr and stone 1,800 cf/hr.','Every accessory unit price is a budget placeholder to replace with a quote.','Cost guide: stone delivery of $8/cy typical ($4–15/cy range) is added to the quarry price; excavation starts from the tool’s $20.25/cy default (a Contech field figure, not published), scaled by state price level, with −25% to +40% for site conditions.']}
 ];
 const srcGroupOf=m=>isCIP(m)?'cip':m==='AquaBox'?'aquabox':isMV(m)?'modvault':RTANK[m]?'rtank':isTrap(m)?'stormtrap':'stormtech';
 const srcLinks=g=>g.docs.reduce((a,d)=>a+(d.u?1:0)+(d.more?d.more.length:0),0);
@@ -4177,6 +4257,100 @@ $('srcCopy').addEventListener('click',()=>{ const t=srcText(), done=()=>{ $('src
     document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(err){} ta.remove(); if(ok) done(); else $('srcMsg').textContent='Copy is blocked in this browser. Select the text and copy it instead.'; };
   if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(done,fallback); else fallback(); });
 window.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('sources').hidden){ e.stopPropagation(); closeSources(); } },true);
+
+/* ================= COST GUIDE: excavation & stone by state ================= */
+// Starting points when no local quote exists yet; a contractor or supplier number always wins.
+// Stone: USGS, Crushed stone and sand and gravel in the fourth quarter 2025 (Mineral Industry Surveys), table 1: full-year 2025
+//   crushed stone value ÷ quantity by Census division = quarry (FOB plant) price per metric ton. USGS notes the values are estimates
+//   based on its 2023 Minerals Yearbook survey. Converted at 1.3 short tons per cy (limestone; New Mexico EMNRD conversion factors),
+//   plus delivery of $8/cy typical, $4–15/cy range (assumed).
+// Excavation: the tool's $20.25/cy default (Contech field default, not published) × the state's BEA Regional Price Parity
+//   (all items, 2025, U.S. = 100; FRED release table). RPPs measure consumer prices, so they stand in for local labor and
+//   equipment costs. Range −25% / +40% for site conditions (assumed).
+const CG_DIV={
+  NE:{n:'New England',q:37200,v:654000}, MA:{n:'Middle Atlantic',q:148000,v:3020000}, ENC:{n:'East North Central',q:225000,v:3360000},
+  WNC:{n:'West North Central',q:145000,v:1660000}, SA:{n:'South Atlantic',q:334000,v:8140000}, ESC:{n:'East South Central',q:154000,v:3210000},
+  WSC:{n:'West South Central',q:271000,v:4600000}, MTN:{n:'Mountain',q:61200,v:841000}, PAC:{n:'Pacific',q:79700,v:1270000}};
+const CG_US={n:'U.S. average',q:1470000,v:26900000};
+const CG_ST=[['AL','Alabama','ESC',89.875],['AK','Alaska','PAC',104.044],['AZ','Arizona','MTN',101.328],['AR','Arkansas','WSC',86.075],['CA','California','PAC',111.341],
+  ['CO','Colorado','MTN',103.554],['CT','Connecticut','NE',104.062],['DE','Delaware','SA',98.269],['DC','District of Columbia','SA',108.621],['FL','Florida','SA',102.074],
+  ['GA','Georgia','SA',95.414],['HI','Hawaii','PAC',109.812],['ID','Idaho','MTN',97.433],['IL','Illinois','ENC',99.726],['IN','Indiana','ENC',92.487],
+  ['IA','Iowa','WNC',89.613],['KS','Kansas','WNC',91.446],['KY','Kentucky','ESC',90.787],['LA','Louisiana','WSC',87.763],['ME','Maine','NE',97.113],
+  ['MD','Maryland','SA',103.986],['MA','Massachusetts','NE',106.732],['MI','Michigan','ENC',95.062],['MN','Minnesota','WNC',99.611],['MS','Mississippi','ESC',88.000],
+  ['MO','Missouri','WNC',91.116],['MT','Montana','MTN',96.811],['NE','Nebraska','WNC',92.196],['NV','Nevada','MTN',101.482],['NH','New Hampshire','NE',104.388],
+  ['NJ','New Jersey','MA',109.910],['NM','New Mexico','MTN',93.618],['NY','New York','MA',108.843],['NC','North Carolina','SA',92.248],['ND','North Dakota','WNC',91.278],
+  ['OH','Ohio','ENC',92.082],['OK','Oklahoma','WSC',87.234],['OR','Oregon','PAC',105.292],['PA','Pennsylvania','MA',97.714],['RI','Rhode Island','NE',101.965],
+  ['SC','South Carolina','SA',91.970],['SD','South Dakota','WNC',91.047],['TN','Tennessee','ESC',93.134],['TX','Texas','WSC',96.748],['UT','Utah','MTN',101.746],
+  ['VT','Vermont','NE',97.998],['VA','Virginia','SA',99.307],['WA','Washington','PAC',108.423],['WV','West Virginia','SA',87.371],['WI','Wisconsin','ENC',93.525],['WY','Wyoming','MTN',93.812]];
+const CG_TPCY=1.3*0.90718474, CG_DEL={lo:4,typ:8,hi:15}, CG_EXC0=20.25, CG_EXC_RNG=[0.75,1.4], CG_KEY='contech-storage-comparison/cost-guide-state';
+const CG_SRC={usgs:'https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-2025q4-conag.pdf',
+  emnrd:'https://www.emnrd.nm.gov/mmd/wp-content/uploads/sites/5/ConvFctrs.pdf',rpp:'https://fred.stlouisfed.org/release/tables?rid=403&eid=233639'};
+const q25=v=>Math.round(v*4)/4, m2=v=>'$'+v.toFixed(2);
+const cgStone=d=>{ const t=d.v/d.q, p=t*CG_TPCY; return {t,plant:p,lo:q25(p+CG_DEL.lo),typ:q25(p+CG_DEL.typ),hi:q25(p+CG_DEL.hi)}; };
+const cgExc=rpp=>{ const t=CG_EXC0*rpp/100; return {rpp,typ:q25(t),lo:q25(t*CG_EXC_RNG[0]),hi:q25(t*CG_EXC_RNG[1])}; };
+const cgPick=code=>{ const s=CG_ST.find(x=>x[0]===code); return s?{code,name:s[1],div:s[2],d:CG_DIV[s[2]],stone:cgStone(CG_DIV[s[2]]),exc:cgExc(s[3])}:{code:'US',name:'U.S. average',div:null,d:CG_US,stone:cgStone(CG_US),exc:cgExc(100)}; };
+let cgOpener=null, cgNow=null;
+(function(){ const sel=$('cgState');
+  sel.innerHTML='<option value="US">U.S. average</option>'+Object.entries(CG_DIV).map(([k,d])=>`<optgroup label="${d.n}">${CG_ST.filter(s=>s[2]===k).sort((a,b)=>a[1].localeCompare(b[1])).map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('')}</optgroup>`).join('');
+  $('cgMeth').innerHTML=[
+    `<b>Stone:</b> USGS crushed stone sold in 2025, value ÷ tonnage for the state's Census region, gives the price per metric ton at the quarry (<a href="${CG_SRC.usgs}" target="_blank" rel="noopener noreferrer">USGS, 4th quarter 2025</a>). USGS notes these values are estimates based on its 2023 Minerals Yearbook survey.`,
+    `Per cubic yard: × 1.3 short tons per cubic yard (${CG_TPCY.toFixed(2)} metric tons), the factor for limestone in the <a href="${CG_SRC.emnrd}" target="_blank" rel="noopener noreferrer">New Mexico EMNRD conversion factors</a>.`,
+    `Delivery: $${CG_DEL.typ}/cy typical, $${CG_DEL.lo}–${CG_DEL.hi}/cy for the range. <i>Assumed</i>; haul distance and load size drive it.`,
+    `<b>Excavation:</b> the tool's default $${CG_EXC0.toFixed(2)}/cy (Contech field default for dig and haul; <i>not a published figure</i>) × the state's price level, <a href="${CG_SRC.rpp}" target="_blank" rel="noopener noreferrer">BEA Regional Price Parities, all items, 2025</a> (U.S. = 100). Price parities measure consumer prices, so they stand in for local labor and equipment costs.`,
+    `Excavation range: −25% to +40% for site conditions (<i>assumed</i>). Rock, groundwater, shoring, haul distance and dump fees can move the price more than location does.`,
+    'Values are rounded to the nearest $0.25. Not included: stone placement labor, compaction testing, permits.'
+  ].map(s=>`<li>${s}</li>`).join('');
+})();
+function cgRender(){
+  const P=cgPick($('cgState').value); cgNow=P;
+  const curE=parseFloat(inputs.exc.value), curS=parseFloat(inputs.stone.value), lvl=P.code==='US'?'U.S. average price level (100)':`${P.name} price level ${P.exc.rpp.toFixed(1)} (U.S. = 100)`;
+  $('cgCards').innerHTML=`
+    <section class="cgcard" aria-labelledby="cgEh"><h3 id="cgEh">Excavation</h3>
+      <div class="cgbig">${m2(P.exc.typ)}<small>/cy typical</small></div>
+      <div class="cgrng">Range ${m2(P.exc.lo)} – ${m2(P.exc.hi)}/cy</div>
+      <div class="cgwhy">${esc(lvl)}. Rock, groundwater, shoring, haul distance and dump fees can move this more than location.</div>
+      <div class="cgcur">In the tool now: ${isFinite(curE)?m2(curE):'—'}/cy</div>
+      <button type="button" class="estbtn" data-cg="exc">Use ${m2(P.exc.typ)}</button></section>
+    <section class="cgcard" aria-labelledby="cgSh"><h3 id="cgSh">Stone, delivered</h3>
+      <div class="cgbig">${m2(P.stone.typ)}<small>/cy typical</small></div>
+      <div class="cgrng">Range ${m2(P.stone.lo)} – ${m2(P.stone.hi)}/cy</div>
+      <div class="cgwhy">${esc(P.d.n)} quarry price ${m2(P.stone.t)}/ton (USGS 2025) ≈ ${m2(P.stone.plant)}/cy at the quarry, plus delivery. Long hauls and washed stone cost more.</div>
+      <div class="cgcur">In the tool now: ${isFinite(curS)?m2(curS):'—'}/cy</div>
+      <button type="button" class="estbtn" data-cg="stone">Use ${m2(P.stone.typ)}</button></section>`;
+  $('cgUseBoth').textContent=`Use both for ${P.code==='US'?'the U.S. average':P.name}`;
+  $('cgBody').innerHTML=Object.entries(CG_DIV).map(([k,d])=>{ const s=cgStone(d), ex=CG_ST.filter(x=>x[2]===k).map(x=>cgExc(x[3]).typ);
+    return `<tr class="${P.div===k?'cur':''}"><td><b>${d.n}</b><span class="delta">${CG_ST.filter(x=>x[2]===k).map(x=>x[0]).join(' ')}</span></td>
+      <td class="num">${m2(s.t)}/t</td><td class="num">${m2(s.typ)}/cy</td><td class="num">${m2(Math.min(...ex))}${Math.min(...ex)!==Math.max(...ex)?' – '+m2(Math.max(...ex)):''}/cy</td></tr>`; }).join('')
+    +(()=>{ const s=cgStone(CG_US); return `<tr class="${P.code==='US'?'cur':''}"><td><b>U.S. average</b></td><td class="num">${m2(s.t)}/t</td><td class="num">${m2(s.typ)}/cy</td><td class="num">${m2(CG_EXC0)}/cy</td></tr>`; })();
+}
+function cgApply(which){
+  const P=cgNow||cgPick($('cgState').value), set=(el,v)=>{ el.value=v.toFixed(2); el.dispatchEvent(new Event('input',{bubbles:true})); };
+  if(which!=='stone') set(inputs.exc,P.exc.typ);
+  if(which!=='exc') set(inputs.stone,P.stone.typ);
+  const what=which==='exc'?`excavation ${m2(P.exc.typ)}/cy`:which==='stone'?`stone ${m2(P.stone.typ)}/cy`:`excavation ${m2(P.exc.typ)}/cy and stone ${m2(P.stone.typ)}/cy`;
+  $('cgNote').textContent=`${P.code==='US'?'U.S. average':P.name} guide prices in use: ${what}. Replace with local quotes when you have them.`;
+  closeCg();
+}
+function openCg(){
+  cgOpener=document.activeElement;
+  let st='US'; try{ st=localStorage.getItem(CG_KEY)||'US'; }catch(e){}
+  if(![...$('cgState').options].some(o=>o.value===st)) st='US';
+  $('cgState').value=st; cgRender();
+  $('costGuide').hidden=false; $('costGuide').scrollTop=0;
+  setTimeout(()=>{ try{ $('cgState').focus({preventScroll:true}); }catch(e){} },30);
+}
+function closeCg(){ $('costGuide').hidden=true; try{ if(cgOpener&&cgOpener.focus&&!cgOpener.closest('[hidden]')) cgOpener.focus({preventScroll:true}); }catch(e){} }
+$('cgOpen').addEventListener('click',openCg);
+$('cgClose').addEventListener('click',closeCg);
+$('cgState').addEventListener('change',()=>{ try{ localStorage.setItem(CG_KEY,$('cgState').value); }catch(e){} cgRender(); });
+$('cgCards').addEventListener('click',e=>{ const b=e.target.closest('[data-cg]'); if(b) cgApply(b.dataset.cg); });
+$('cgUseBoth').addEventListener('click',()=>cgApply('both'));
+[inputs.exc,inputs.stone].forEach(el=>el.addEventListener('input',e=>{ if(e.isTrusted) $('cgNote').textContent=''; }));
+window.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('costGuide').hidden){ e.stopPropagation(); closeCg(); } },true);
+
+/* ================= PER-CHAMBER PRICING ================= */
+document.querySelectorAll('input[name=chPM]').forEach(r=>r.addEventListener('change',()=>{ syncChPM(); if(r.checked&&r.value==='unit') setUnitDefaults(false); preview(); }));
+[inputs.chUnit,inputs.capUnit].forEach(el=>el.addEventListener('input',e=>{ if(e.isTrusted) unitEdited=true; }));
 
 /* ================= LOOP ================= */
 let lastClock=performance.now()/1000;
