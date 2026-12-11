@@ -607,6 +607,35 @@ table.an.cgt td .delta{letter-spacing:.04em}
 #chPMseg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 #chPMseg label{line-height:1.25;display:flex;align-items:center;justify-content:center}
 .unitwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+/* ---- installation rate ---- */
+.rateseg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-bottom:6px}
+.rateadv .fld{gap:6px}
+/* ---- Contech-only mode ---- */
+.cmpswitch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--field)}
+.cmpswitch label{display:flex;align-items:center;gap:12px;cursor:pointer;min-width:0;flex:1 1 280px}
+.cmpswitch input{position:absolute;opacity:0;pointer-events:none}
+.cmpswitch .sw{flex:none;position:relative;width:44px;height:26px;border-radius:999px;background:color-mix(in srgb,var(--fg) 22%,transparent);transition:background .15s}
+.cmpswitch .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.cmpswitch input:checked+.sw{background:var(--brand)}
+.cmpswitch input:checked+.sw::after{transform:translateX(18px)}
+.cmpswitch input:focus-visible+.sw{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px}
+.cmpswitch b{display:block;font-size:14px;color:var(--fg)}
+.cmpswitch small{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+body.solo #panelCh{display:none}
+body.solo .duo{grid-template-columns:minmax(0,1fr)}
+body.solo #panelCm{width:100%;max-width:640px;justify-self:center;box-sizing:border-box}
+body.solo .preview{grid-template-columns:minmax(0,1fr)}
+body.solo .preview .pv:first-child{display:none}
+body.solo .shp-fit{grid-template-columns:minmax(0,1fr)}
+body.solo .shp-fit .shp-plan:first-child{display:none}
+body.solo #card-ch,body.solo [data-cam="ch"]{display:none}
+.score.solo{grid-template-columns:minmax(0,1fr)}
+.score.solo .n{font-family:var(--cond)}
+.sumhead.solo,.srow.solo{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.srow.solo .v{color:var(--fg);font-weight:600;justify-content:flex-end}
+.srow.solo.key .v{font-size:15px;font-weight:800}
+@media (max-width:640px){ .srow.solo{grid-template-columns:1fr auto} .srow.solo .lbl{grid-column:auto} }
+@media (prefers-reduced-motion:reduce){ .cmpswitch .sw,.cmpswitch .sw::after{transition:none} }
 </style>
 
 
@@ -720,8 +749,9 @@ table.an.cgt td .delta{letter-spacing:.04em}
     </section>
     <section class="step" aria-labelledby="st2">
     <h2 class="stephd" id="st2"><i>2</i>Products<span>Defaults follow each manufacturer's published specs</span></h2>
+    <div class="cmpswitch"><label for="inCompare"><input type="checkbox" id="inCompare" role="switch" checked><span class="sw" aria-hidden="true"></span><span><b>Compare with a competing product</b><small id="cmpSwHint">On: Contech CMP side by side with a comparable product. Turn off to price Contech CMP on its own.</small></span></label></div>
     <div class="duo">
-      <section class="panel" style="--side:var(--ch);--side-ink:var(--ch-ink)" aria-labelledby="pnlCh">
+      <section class="panel" id="panelCh" style="--side:var(--ch);--side-ink:var(--ch-ink)" aria-labelledby="pnlCh">
         <h2 id="pnlCh"><span class="swatch"></span>Comparable product</h2>
         <div class="fld wide">
           <label for="inModel">Product</label>
@@ -793,13 +823,21 @@ table.an.cgt td .delta{letter-spacing:.04em}
             <small class="hint2" id="hLSide"></small>
           </div>
         </div>
+        <button type="button" class="more" aria-expanded="false" aria-controls="advRateL"><span class="chev" aria-hidden="true">›</span><span>Installation rate</span><small id="rateLblL"></small></button>
+        <div class="adv rateadv" id="advRateL" hidden>
+          <div class="fld wide">
+            <div class="pmseg rateseg" role="radiogroup" aria-label="Installation rate unit, comparable product"><label id="lrPcL"><input type="radio" name="lrU" value="pc" checked><span id="lrPcT">Chambers/day</span></label><label id="lrLfL"><input type="radio" name="lrU" value="lf">LF/day</label></div>
+            <div class="inwrap"><input id="inLRate" type="number" inputmode="decimal" min="0" step="1" aria-label="Installation rate, comparable product"><span id="lrUnitT">chambers/day</span></div>
+            <small class="hint2" id="hLRate"></small>
+          </div>
+        </div>
         <button type="button" class="more" aria-expanded="false" aria-controls="advAccL"><span class="chev" aria-hidden="true">›</span><span>Accessories &amp; connections</span><small id="accLblL"></small></button>
         <div class="adv accwrap" id="advAccL" hidden>
           <div class="accopt" id="fldIso"><label for="inIso">Isolator Rows</label><input id="inIso" type="number" inputmode="numeric" min="0" max="20" step="1" value="1"><small>usually one per inlet; 0 removes them</small></div>
           <div class="acclist" id="accListL"></div>
         </div>
       </section>
-      <section class="panel" style="--side:var(--cmp);--side-ink:var(--cmp)" aria-labelledby="pnlCm">
+      <section class="panel" id="panelCm" style="--side:var(--cmp);--side-ink:var(--cmp)" aria-labelledby="pnlCm">
         <h2 id="pnlCm"><span class="swatch"></span>Contech CMP</h2>
         <div class="fld wide">
           <label for="inDia">Pipe diameter</label>
@@ -849,6 +887,14 @@ table.an.cgt td .delta{letter-spacing:.04em}
             <label for="inCSide">Side &amp; end excavation</label>
             <div class="inwrap"><input id="inCSide" type="number" inputmode="decimal" min="0" max="120" step="1"><span>in</span></div>
             <small class="hint2" id="hCSide"></small>
+          </div>
+        </div>
+        <button type="button" class="more" aria-expanded="false" aria-controls="advRateC"><span class="chev" aria-hidden="true">›</span><span>Installation rate</span><small id="rateLblC"></small></button>
+        <div class="adv rateadv" id="advRateC" hidden>
+          <div class="fld wide">
+            <div class="pmseg rateseg" role="radiogroup" aria-label="Installation rate unit, Contech CMP"><label id="crPcL"><input type="radio" name="crU" value="pc" checked><span id="crPcT">Sticks/day</span></label><label id="crLfL"><input type="radio" name="crU" value="lf">LF/day</label></div>
+            <div class="inwrap"><input id="inCRate" type="number" inputmode="decimal" min="0" step="1" value="24" aria-label="Installation rate, Contech CMP"><span id="crUnitT">sticks/day</span></div>
+            <small class="hint2" id="hCRate"></small>
           </div>
         </div>
         <button type="button" class="more" aria-expanded="false" aria-controls="advAccC"><span class="chev" aria-hidden="true">›</span><span>Accessories &amp; connections</span><small id="accLblC"></small></button>
@@ -1024,7 +1070,7 @@ table.an.cgt td .delta{letter-spacing:.04em}
 
     <section class="card" id="card-cmp" style="--side:var(--cmp)">
       <header>
-        <div class="eyebrow"><span class="swatch"></span>Right crew · set by crane</div>
+        <div class="eyebrow"><span class="swatch"></span><span id="cmEyebrow">Right crew · set by crane</span></div>
         <h2 id="cmName">Contech 96″ CMP</h2>
         <div class="spec" id="spec-cmp"></div>
       </header>
@@ -2152,7 +2198,7 @@ const CMP_DIAS=[];for(let d=24;d<=144;d+=6) CMP_DIAS.push(d);
 // Contech minimum barrel spacing: 12" up to 24" dia, D/2 for 24"-72", 36" over 72"
 const cmpGap=Dia=>Dia<=24?1:Dia<=72?Dia/24:3;
 const RATE={exc:2500, stone:1800, ch:14, cmp:3};   // cf/hr, cf/hr, chambers/hr, 20-ft sticks/hr
-const K=10, CM_T=1/RATE.cmp;
+const K=10; let CM_T=1/RATE.cmp;
 const HOURS_PER_SEC_1X=0.5;   // 1x = 2 seconds per crew hour
 
 // ADS StormTech chamber specs (StormTech product catalog). Inches unless noted; storage in cf.
@@ -2168,6 +2214,31 @@ const CHAMBERS={
   'SC-160LP':{W:25, H:12,L:85.4,stor:6.85, above:6, below:4,gap:0,cap:2.65,capW:25,capStor:0,   rate:45,pal:50,crew:2,minInst:15.0}
 };
 let CHM='MC-7200';
+// Installation rates are entered per 8-hour crew day, as pieces or linear feet; the defaults equal the tool's assumed hourly rates × 8.
+// They change install time only: labor is not priced.
+const HPD=8;
+function rateSpec(side,m){
+  if(side==='cmp') return {unit:'sticks',lf:20,pc:true,def:RATE.cmp*HPD,note:'crane-set at 3 sticks/hr'};
+  if(isCIP(m)) return {unit:'LF',lf:1,pc:false,def:CIP_RATE*HPD,note:'one slipform spread, 325 lf/day (Munn 1989)'};
+  if(isBox(m)) return {unit:'stacks',lf:0,pc:true,def:AQUA.setRate*HPD,note:'hand-assembled at 40 stacks/hr'};
+  if(isRT(m)) return {unit:'modules',lf:0,pc:true,def:RT_RATE*HPD,note:'hand-set at 30 modules/hr'};
+  if(isTrap(m)) return {unit:'pieces',lf:0,pc:true,def:TRAPS[m].setRate*HPD,note:'crane-set at 4 precast pieces/hr'};
+  const c=CHAMBERS[m]; return {unit:'chambers',lf:c.L/12,pc:true,def:c.rate*HPD,note:`hand-set at ${c.rate} chambers/hr`};
+}
+const perDayPc=(v,u,lf)=>u==='lf'&&lf?v/lf:v;
+// Apply the panel rates to a pair of beds before the world schedules them (defaults reproduce the built-in rates exactly)
+function applyRates(CH,CM){
+  const rl=params.lr, rc=params.cr;
+  if(isFinite(rl)&&rl>0){ const sp=rateSpec('ch',CH.model), perHr=perDayPc(rl,params.lrU,sp.lf)/HPD;
+    if(CH.kind==='chamber'){ CH.rate=perHr; CH.cyc=K/perHr; CH.dur=CH.cyc*0.7; }
+    else if(CH.kind==='cip'){ CH.rate=perHr; CH.cyc=1/perHr; CH.dur=1/perHr; CH.lfPerDay=perHr*HPD; }
+    else if(CH.kind==='trap'){ CH.rate=perHr/TRAPS[CH.model].pieces; CH.cyc=1/CH.rate; CH.dur=0.8/CH.rate; }
+    else if(CH.rt&&CH.mv){ CH.rate=perHr/CH.cfgN; CH.cyc=1/CH.rate; CH.dur=0.6/CH.rate; }
+    else { CH.rate=perHr; CH.cyc=1/perHr; CH.dur=0.6/perHr; } }
+  CM_T=isFinite(rc)&&rc>0?HPD/perDayPc(rc,params.crU,20):1/RATE.cmp;
+}
+const rateTxt=side=>{ const L=side==='ch', v=L?params.lr:params.cr, u=L?params.lrU:params.crU, sp=rateSpec(side,params.model);
+  return isFinite(v)?`${(+v).toLocaleString('en-US',{maximumFractionDigits:1})} ${u==='lf'?'LF':sp.unit}/day`:''; };
 // Per-chamber pricing defaults (budget placeholders set by Contech P&A, Dec 2026): MC-7200 $950 per chamber and $90 per end cap.
 // Other StormTech models are scaled by bare chamber storage relative to the MC-7200 (ADS published storage per chamber).
 // Chambers round to $5, end caps to $1. Replace with a quote.
@@ -2459,7 +2530,7 @@ function fitCIP(L,W,model){ const D=cipD(model), OD=cipOD(D), s=LG(model), sp=fa
 // so 7 days is a typical time to reach it (Mesa also requires 7 days of humid curing); 3 days with a high-early mix, 28 days at worst.
 const CIP_DAY=325, CIP_CURE_TYP=7, CIP_CURE_FAST=3, CIP_CURE_SLOW=28;
 function cipTraffic(S){
-  const cast=Math.max(1,Math.ceil(S.lf/CIP_DAY)), bf=Math.max(1,Math.ceil(((S.backfill||0)+(S.digArea||0)*S.cov)/RATE.stone/8));
+  const cast=Math.max(1,Math.ceil(S.lf/(S.lfPerDay||CIP_DAY))), bf=Math.max(1,Math.ceil(((S.backfill||0)+(S.digArea||0)*S.cov)/RATE.stone/8));
   return {cast,bf,typ:cast+CIP_CURE_TYP+bf,fast:cast+CIP_CURE_FAST+bf,slow:cast+CIP_CURE_SLOW+bf};
 }
 function cipAssume(k,b){ const D=cipD(k), t=cipWall(D), OD=cipOD(D);
@@ -2478,10 +2549,11 @@ function leftLayout(p){
 function setGeo(p){ GEO.lv=p.lv!=null?p.lv:POROSITY; GEO.cv=p.cv!=null?p.cv:POROSITY; GEO.ct=p.cmpType||'perforated'; GEO.lg=p.lg!=null?p.lg:null; GEO.le=p.le!=null?p.le:null; GEO.cg=p.cg!=null?p.cg:null; GEO.ce=p.ce!=null?p.ce:null; GEO.ow=p.ow||0; GEO.sl=p.sl||0; GEO.uc=p.uc||0; GEO.lb=p.lb!=null?p.lb:null; GEO.lc=p.lc!=null?p.lc:null; GEO.cb=p.cb!=null?p.cb:null; GEO.cc=p.cc!=null?p.cc:null; }
 function layouts(p){
   setGeo(p);
-  if(p.mode==='footprint') return {CH:leftLayout(p),CM:p.shape?fitShape('cmp',p,{Dia:p.dia}):fitCM(p.fpL,p.fpW,p.depth,p.dia)};
-  return {CH:leftLayout(p),CM:layoutCM(p.req,p.depth,p.dia)};
+  if(p.mode==='footprint') return {CH:p.solo?soloCH(p):leftLayout(p),CM:p.shape?fitShape('cmp',p,{Dia:p.dia}):fitCM(p.fpL,p.fpW,p.depth,p.dia)};
+  return {CH:p.solo?soloCH(p):leftLayout(p),CM:layoutCM(p.req,p.depth,p.dia)};
 }
-const layoutKey=p=>shapeSig(p.mode==='footprint'?p.shape:null)+'|'+p.model+'|'+(isTrap(p.model)?(p.trapH||'auto'):'')+(isBox(p.model)?(p.layers||'auto'):'')+(isRT(p.model)?(p.rtN||'auto'):'')+'|'+[p.lv,p.cv,p.lb,p.lc,p.cb,p.cc,p.lg,p.le,p.cg,p.ce,p.ow,p.sl,p.uc].join(',')+'|'+p.dia+(p.cmpType||'perforated')+(p.mode==='footprint'?`f${p.fpL}x${p.fpW}@${p.depth}`:`s${Math.round(p.req)}@${p.depth}`);
+const soloCH=p=>{ const b=chBed(1,2,p.depth,'SC-160LP'); b.solo=true; return b; };
+const layoutKey=p=>(p.solo?'solo|':'')+shapeSig(p.mode==='footprint'?p.shape:null)+'|'+p.model+'|'+(isTrap(p.model)?(p.trapH||'auto'):'')+(isBox(p.model)?(p.layers||'auto'):'')+(isRT(p.model)?(p.rtN||'auto'):'')+'|'+[p.lv,p.cv,p.lb,p.lc,p.cb,p.cc,p.lg,p.le,p.cg,p.ce,p.ow,p.sl,p.uc].join(',')+'|'+p.dia+(p.cmpType||'perforated')+(p.mode==='footprint'?`f${p.fpL}x${p.fpW}@${p.depth}`:`s${Math.round(p.req)}@${p.depth}`);
 const storageBasis=S=>params.mode==='footprint'?S.storage:params.req;
 function sched(S,installDur){
   S.t1=S.exc/RATE.exc; S.t2=S.t1+S.baseStone/RATE.stone; S.t3=S.t2+installDur; S.t4=S.t3+(S.cure||0)+((S.stone-S.baseStone)+(S.backfill||0))/RATE.stone;
@@ -2757,12 +2829,15 @@ controls.listenToKeyEvents(window);
 
 /* ================= WORLD (rebuilt when storage changes) ================= */
 function buildWorld(CH,CM,DEPTH){
+  applyRates(CH,CM);
   const TRAP=CH.kind==='trap', BOX=CH.kind==='box', CIP=CH.kind==='cip';
   sched(CH,TRAP?(CH.n-1)/CH.rate+CH.dur:(CH.n-1)/CH.rate+CH.dur);
   sched(CM,(CM.n-1)*CM_T+0.8*CM_T);
   const T_END=Math.max(CH.t4,CM.t4)+1;
 
   const scene=new THREE.Scene();
+  const SOLO=!!params.solo, leftObjs=[], hideL=o=>{ if(o) o.traverse(x=>x.layers.set(1)); }; let LEFT=false;
+  if(SOLO){ const add0=scene.add.bind(scene); scene.add=(...o)=>{ if(LEFT) leftObjs.push(...o); return add0(...o); }; }
   const SKY=0xc6d8e6;
   const padCh=CH.shaped?CH.shapeExt.r+3:CH.fp?Math.max(0,(CH.fp.x-CH.bedW)/2):0, padCm=CM.shaped?CM.shapeExt.l+3:CM.fp?Math.max(0,(CM.fp.x-CM.bedW)/2):0;
   const PCH={x0:-20-padCh-CH.bedW,x1:-20-padCh,z0:-CH.bedL/2,z1:CH.bedL/2};
@@ -2833,7 +2908,7 @@ function buildWorld(CH,CM,DEPTH){
   {
     const G=Math.max(1000,ext*2.2);
     const sh=new THREE.Shape(); sh.moveTo(-G,-G); sh.lineTo(G,-G); sh.lineTo(G,G); sh.lineTo(-G,G); sh.lineTo(-G,-G);
-    [PCH,PCM].forEach(p=>{const h=new THREE.Path(); h.moveTo(p.x0,-p.z1); h.lineTo(p.x0,-p.z0); h.lineTo(p.x1,-p.z0); h.lineTo(p.x1,-p.z1); h.lineTo(p.x0,-p.z1); sh.holes.push(h);});
+    (SOLO?[PCM]:[PCH,PCM]).forEach(p=>{const h=new THREE.Path(); h.moveTo(p.x0,-p.z1); h.lineTo(p.x0,-p.z0); h.lineTo(p.x1,-p.z0); h.lineTo(p.x1,-p.z1); h.lineTo(p.x0,-p.z1); sh.holes.push(h);});
     const geo=new THREE.ShapeGeometry(sh);
     const uv=geo.attributes.uv, pos=geo.attributes.position;
     for(let i=0;i<uv.count;i++) uv.setXY(i,pos.getX(i)/70,pos.getY(i)/70);
@@ -2881,9 +2956,10 @@ function buildWorld(CH,CM,DEPTH){
     const dummy=()=>{ const m=new THREE.Mesh(unitBox,soilMat); m.visible=false; scene.add(m); return m; };
     return {p,W,L,cx,cz,soil:dummy(),base:dummy(),fill:dummy(),parts,segs};
   }
-  const pitCh=CH.shaped?buildPitShape(PCH,CH.excD,CH):buildPit(PCH,CH.excD), pitCm=CM.shaped?buildPitShape(PCM,CM.excD,CM):buildPit(PCM,CM.excD);
+  LEFT=true; const pitCh=CH.shaped?buildPitShape(PCH,CH.excD,CH):buildPit(PCH,CH.excD); LEFT=false;
+  const pitCm=CM.shaped?buildPitShape(PCM,CM.excD,CM):buildPit(PCM,CM.excD);
 
-  [PCH,PCM].forEach((p,i)=>{
+  [PCH,PCM].forEach((p,i)=>{ LEFT=!i;
     const col=i?0x00467e:0xf5c400;
     [[p.x0,p.z0],[p.x1,p.z0],[p.x0,p.z1],[p.x1,p.z1]].forEach(([x,z])=>{
       const s=new THREE.Mesh(new THREE.BoxGeometry(0.4,5,0.4),new THREE.MeshStandardMaterial({color:0xd9c9a3}));
@@ -2951,6 +3027,7 @@ function buildWorld(CH,CM,DEPTH){
       CH.runs.forEach((r,k)=>{ for(let c=0;c<r.C;c++){ const z=TRAP?r.z0+c*(CH.len+CH.gap)+CH.len/2:BOX?r.z0+c*CH.len+CH.len/2:r.z0+CH.cap+c*CH.len+CH.len/2;
         const sl={x:PCH.x0+r.x+CH.w/2,z:PCH.z0+z,run:k}; if(BOX){ sl.l=l; sl.sy=(l===CH.layersC-1&&CH.layers%1)?0.5:1; } layer.push(sl); } });
       layer.sort(CIP?((a,b)=>a.run-b.run||a.z-b.z):((a,b)=>a.z-b.z||a.x-b.x)); chSlots.push(...layer); } }
+  LEFT=true;
   const chInst=new THREE.InstancedMesh(chGeo,chMat,CH.n);
   chSlots.forEach((s,i)=>{ if(BOX){ tmpM.compose(tmpV.set(s.x,bedTopCh+s.l*CH.layerH,s.z),tmpQ.identity(),tmpS.set(1,s.sy,1)); } else tmpM.makeTranslation(s.x,bedTopCh,s.z); chInst.setMatrixAt(i,tmpM);});
   chInst.count=0; chInst.castShadow=CH.n<=2500; chInst.receiveShadow=true; chInst.frustumCulled=false; scene.add(chInst);
@@ -2980,6 +3057,7 @@ function buildWorld(CH,CM,DEPTH){
   for(let i=0;i<nPallets;i++){ const col=i%palCols,row=Math.floor(i/palCols);
     tmpM.makeTranslation(PCH.x0+palW/2+1+col*(palW+0.8),palH/2,PCH.z1+30+row*(palL+1)); palletInst.setMatrixAt(nPallets-1-i,tmpM); }
   palletInst.castShadow=true; palletInst.frustumCulled=false; scene.add(palletInst); palletInst.visible=!TRAP;
+  LEFT=false;
   const chFrontPad=30+palRows*(palL+1)+6;
 
   // CMP slots and staging
@@ -3172,6 +3250,7 @@ function buildWorld(CH,CM,DEPTH){
     signs.forEach(s=>scene.remove(s));
     signs=[makeSign([(CIP?'CIPCP '+CH.dia+'″ CAST IN PLACE':BOX?(CH.rt?CH.model.toUpperCase():'ADS AQUABOX'):TRAP?'STORMTRAP '+CH.model.toUpperCase():CH.model+' CHAMBERS'),(CIP?'Slip-formed · '+CH.n.toLocaleString()+' lf · ':BOX?(CH.rt?'Hand-set · '+CH.pieces+' modules · ':'Hand-built · '+CH.layers+' layers · '):TRAP?'Crane-set · '+CH.n+' modules · ':'Hand-set · '+CH.n+' chambers · ')+Math.round(CH.area).toLocaleString()+' sf'],'#f5c400',(PCH.x0+PCH.x1)/2,PCH.z1+12),
            makeSign(['CONTECH '+CM.dia+'″ '+CM.wallName.toUpperCase()+' CMP','Crane-set · '+CM.n+' sticks · '+Math.round(CM.area).toLocaleString()+' sf'],'#00467e',(PCM.x0+PCM.x1)/2,PCM.z1+12,true)];
+    if(SOLO) hideL(signs[0]);
   }
   buildSigns();
 
@@ -3262,6 +3341,9 @@ function buildWorld(CH,CM,DEPTH){
       mover:mv,crane:makeCrane(Math.max(110,CH.bedW+70)),crew:[makeWorker(),makeWorker(),makeWorker()],signal:makeWorker(),idleX:PCH.x0+6,idleZ:PCH.z1+22};
   }
 
+  if(SOLO){ LEFT=false; [accMid.ch,accLate.ch,accLin.ch,spoilCh,stonePCh,dustCh.pts,excCh,truckCh,slipM,mixer,trapStage,...boxCrew,...ring].forEach(o=>leftObjs.push(o));
+    teams.forEach(t=>leftObjs.push(t.ch,...t.ws)); if(rigCH) leftObjs.push(rigCH.mover,rigCH.crane.g,rigCH.crane.boom,rigCH.crane.hook,rigCH.crane.cable,rigCH.crane.spreader,rigCH.crane.slings,rigCH.signal,...rigCH.crew);
+    leftObjs.forEach(hideL); }
   /* ---------- per-frame logic ---------- */
   function phaseFracs(S,t){ return {e:clamp(t/S.t1), b:clamp((t-S.t1)/(S.t2-S.t1)), i:clamp((t-S.t2)/(S.t3-S.t2)), f:clamp((t-S.t3-(S.cure||0))/Math.max(1e-6,S.t4-S.t3-(S.cure||0)))}; }
 
@@ -3434,6 +3516,8 @@ function buildWorld(CH,CM,DEPTH){
     cmp:{p:[PCM.x1+190,100,PCM.z1+120],t:[(PCM.x0+PCM.x1)/2+20,-6,PCM.z1*0.3]},
     plan:{p:[0,ext*1.45+150,1],t:[0,0,0]}
   };
+  if(SOLO){ const cx=(PCM.x0+PCM.x1)/2, e2=Math.max(CM.bedW,CM.bedL)+140;
+    views.overview={p:[cx-e2*0.25,e2*0.7+50,e2*0.95+90],t:[cx,-6,0]}; views.plan={p:[cx,e2*1.5+120,1],t:[cx,0,0]}; views.ch=views.overview; }
 
   function dispose(){
     envRT.dispose();
@@ -3489,6 +3573,7 @@ function setLabels(){
   const CH=W.CH, CM=W.CM;
   $('chName').textContent=[CH.brand,CH.model].filter(Boolean).join(' ')+(CH.kind==='cip'?' cast in place':CH.kind==='trap'?' '+fmtFtIn(CH.trapH):CH.rt?' · '+CH.cfgName:CH.kind==='box'?' · '+CH.layers+' layer'+(CH.layers===1?'':'s'):'');
   document.querySelector('[data-cam="ch"]').textContent=CH.kind==='trap'?'StormTrap':CH.rt?(CH.mv?'MODvault':'R-Tank'):CH.kind==='box'?'AquaBox':'Chambers';
+  $('cmEyebrow').textContent=params.solo?'Contech crew · set by crane':'Right crew · set by crane'; $('summaryBtn').textContent=params.solo?'Installed cost summary':'Summary comparison';
   $('chEyebrow').textContent=CH.kind==='cip'?'Left crew · slip-formed in place':CH.kind==='trap'?'Left crew · set by crane':'Left crew · set by hand';
   { const el=$('cipNote'); if(el){ el.hidden=CH.kind!=='cip'; if(CH.kind==='cip'){ const t=cipTraffic(CH);
     el.innerHTML=`<span class="lbl">Cure before traffic · projected</span><span class="big">≈ ${t.typ} days</span><span class="brk">${t.cast} d slip-forming ${Math.round(CH.lf).toLocaleString()} lf · ${CIP_CURE_TYP} d to 3,000 psi · ${t.bf} d backfill</span><span class="rng">${t.fast}–${t.slow} days depending on the mix</span>`; } } }
@@ -3498,15 +3583,18 @@ function setLabels(){
   $('spec-cmp').textContent=`${CM.n} sticks · ${CM.shaped?CM.nRuns+' runs, longest '+CM.runL+' ft':CM.B+' barrel'+(CM.B>1?'s':'')+' × '+CM.runL+' ft'} · bed ${+CM.bedW.toFixed(1)} × ${+CM.bedL.toFixed(1)} ft = ${Math.round(CM.area).toLocaleString()} sf (${Math.abs(Math.round((1-CM.area/CH.area)*100))}% ${CM.area<=CH.area?'smaller':'larger'})`;
   $('spec-ch').textContent+=` · ${Math.round(CH.base*12)}″ bedding · ${Math.round(CH.cov*12)}″ cover · dig ${CH.excD.toFixed(2)} ft`;
   $('spec-cmp').textContent+=` · ${Math.round(CM.base*12)}″ bedding · ${Math.round(CM.cov*12)}″ cover · dig ${CM.excD.toFixed(2)} ft`;
+  if(params.solo) $('spec-cmp').textContent=$('spec-cmp').textContent.replace(/ \(\d+% (smaller|larger)\)/,'');
 }
 
 /* ================= SETUP SHEET ================= */
-const inputs={chUnit:$('inChUnit'),capUnit:$('inCapUnit'),lv:$('inLVoid'),cv:$('inCVoid'),chTot:$('inChTot'),cmpTot:$('inCmpTot'),lg:$('inLGap'),le:$('inLSide'),cg:$('inCGap'),ce:$('inCSide'),ow:$('inOw'),sl:$('inSlope'),uc:$('inUc'),geo:$('inGeo'),ctype:$('inCType'),rtN:$('inRT'),lb:$('inLBed'),lc:$('inLCov'),cb:$('inCBed'),cc:$('inCCov'),layers:$('inLayers'),trapH:$('inTrapH'),model:$('inModel'),dia:$('inDia'),req:$('inReq'),fpL:$('inL'),fpW:$('inW'),depth:$('inDepth'),ch:$('inCh'),cmp:$('inCmp'),exc:$('inExc'),stone:$('inStone')};
+const inputs={lr:$('inLRate'),cr:$('inCRate'),chUnit:$('inChUnit'),capUnit:$('inCapUnit'),lv:$('inLVoid'),cv:$('inCVoid'),chTot:$('inChTot'),cmpTot:$('inCmpTot'),lg:$('inLGap'),le:$('inLSide'),cg:$('inCGap'),ce:$('inCSide'),ow:$('inOw'),sl:$('inSlope'),uc:$('inUc'),geo:$('inGeo'),ctype:$('inCType'),rtN:$('inRT'),lb:$('inLBed'),lc:$('inLCov'),cb:$('inCBed'),cc:$('inCCov'),layers:$('inLayers'),trapH:$('inTrapH'),model:$('inModel'),dia:$('inDia'),req:$('inReq'),fpL:$('inL'),fpW:$('inW'),depth:$('inDepth'),ch:$('inCh'),cmp:$('inCmp'),exc:$('inExc'),stone:$('inStone')};
 function readInputs(){
   const v={}; let err='';
   for(const k in inputs){ const n=parseFloat(inputs[k].value); v[k]=n; }
   v.model=inputs.model.value; v.dia=parseInt(inputs.dia.value,10); v.cmpType=inputs.ctype.value;
   v.chPM=document.querySelector('input[name=chPM]:checked').value; v.cmpPM=document.querySelector('input[name=cmpPM]:checked').value;
+  v.solo=!$('inCompare').checked;
+  v.lrU=document.querySelector('input[name=lrU]:checked').value; v.crU=document.querySelector('input[name=crU]:checked').value;
   v.trapH=inputs.trapH.value===''?0:parseFloat(inputs.trapH.value);
   v.layers=inputs.layers.value===''?0:parseFloat(inputs.layers.value);
   v.rtN=inputs.rtN.value===''?0:parseInt(inputs.rtN.value,10);
@@ -3528,33 +3616,35 @@ function readInputs(){
   else if(v.mode==='footprint'&&!v.shape&&(!isFinite(v.fpL)||!isFinite(v.fpW)||v.fpL<30||v.fpW<30||v.fpL>600||v.fpW>600)) err='Enter a footprint length and width between 30 and 600 ft.';
   else if(v.mode==='footprint'&&!v.shape&&v.fpL*v.fpW>150000) err='Keep the footprint at 150,000 sf or less.';
   else if(!isFinite(v.depth)||v.depth<MIN_DEPTH||v.depth>MAX_DEPTH) err='Enter an available depth between 2 and 30 ft.';
-  else if(isTrap(v.model)&&v.trapH&&(!isFinite(v.trapH)||v.trapH<TRAPS[v.model].minH||v.trapH>TRAPS[v.model].maxH)) err=`${v.model} inside height must be ${fmtFtIn(TRAPS[v.model].minH)} to ${fmtFtIn(TRAPS[v.model].maxH)}. Leave it blank to use the tallest that fits.`;
-  else if([v.lv,v.cv].some(x=>!isFinite(x)||x<0||x>0.6)) err='Stone void storage must be between 0 and 60%.';
-  else if([v.lb,v.lc,v.cb,v.cc].some(x=>x!=null&&(!isFinite(x)||x<0||x>20))) err='Bedding and cover must be between 0 and 240 inches.';
+  else if(!v.solo&&isTrap(v.model)&&v.trapH&&(!isFinite(v.trapH)||v.trapH<TRAPS[v.model].minH||v.trapH>TRAPS[v.model].maxH)) err=`${v.model} inside height must be ${fmtFtIn(TRAPS[v.model].minH)} to ${fmtFtIn(TRAPS[v.model].maxH)}. Leave it blank to use the tallest that fits.`;
+  else if((v.solo?[v.cv]:[v.lv,v.cv]).some(x=>!isFinite(x)||x<0||x>0.6)) err='Stone void storage must be between 0 and 60%.';
+  else if((v.solo?[v.cb,v.cc]:[v.lb,v.lc,v.cb,v.cc]).some(x=>x!=null&&(!isFinite(x)||x<0||x>20))) err='Bedding and cover must be between 0 and 240 inches.';
   else if((()=>{ setGeo(v); return false; })()) err='';
-  else if(!isTrap(v.model)&&LC(v.model)*12+1e-6<leftSpec(v.model).stoneAbove) err=`Cover over the ${v.model} must be at least ${leftSpec(v.model).stoneAbove}″, because that includes the ${leftSpec(v.model).stoneAbove}″ of stone above the product.`;
-  else if(isTrap(v.model)&&!v.trapH&&LB(v.model)+TRAPS[v.model].slabs*TRAP_SLAB+TRAPS[v.model].minH+LC(v.model)>v.depth+1e-6) err=`Even the shortest ${v.model} needs ${(LB(v.model)+TRAPS[v.model].slabs*TRAP_SLAB+TRAPS[v.model].minH+LC(v.model)).toFixed(2)} ft with this bedding and cover. Reduce cover or bedding, or add depth.`;
-  else if(isTrap(v.model)&&v.trapH&&LB(v.model)+TRAPS[v.model].slabs*TRAP_SLAB+v.trapH+LC(v.model)>v.depth+1e-6) err=`A ${v.model} at ${fmtFtIn(v.trapH)} inside needs ${(LB(v.model)+TRAPS[v.model].slabs*TRAP_SLAB+v.trapH+LC(v.model)).toFixed(2)} ft with this bedding and cover. Lower the height, reduce cover, or add depth.`;
-  else if(isBox(v.model)&&!v.layers&&aquaAutoLayers(v.depth)<0.5) err=`AquaBox needs at least ${(LB('AquaBox')+AQUA.layerH/2+LC('AquaBox')).toFixed(2)} ft for a half layer with this bedding and cover.`;
-  else if(isBox(v.model)&&v.layers&&LB('AquaBox')+v.layers*AQUA.layerH+LC('AquaBox')>v.depth+1e-6) err=`${v.layers} AquaBox layers need ${(LB('AquaBox')+v.layers*AQUA.layerH+LC('AquaBox')).toFixed(2)} ft with this bedding and cover. Choose fewer layers or add depth.`;
-  else if(isRT(v.model)&&!v.rtN&&rtAutoN(v.model,v.depth)<1) err=`Even a ${rtName(v.model,1)} ${v.model} needs ${(LB(v.model)+rtH(v.model,1)/12+LC(v.model)).toFixed(2)} ft with this bedding and cover. Reduce cover or add depth.`;
-  else if(isRT(v.model)&&v.rtN&&LB(v.model)+rtH(v.model,v.rtN)/12+LC(v.model)>v.depth+1e-6) err=`A ${rtName(v.model,v.rtN)} ${v.model} (${rtH(v.model,v.rtN).toFixed(1)}″) needs ${(LB(v.model)+rtH(v.model,v.rtN)/12+LC(v.model)).toFixed(2)} ft with this bedding and cover. Pick a shorter module or add depth.`;
-  else if(isCIP(v.model)&&cipOD(cipD(v.model))+LC(v.model)>v.depth+1e-6) err=`A ${cipD(v.model)}″ cast-in-place pipe (${cipWall(cipD(v.model)).toFixed(1)}″ wall) needs ${(cipOD(cipD(v.model))+LC(v.model)).toFixed(2)} ft of depth with ${Math.round(LC(v.model)*12)}″ cover. Choose a smaller diameter, reduce cover, or add depth.`;
-  else if(!isCIP(v.model)&&!isTrap(v.model)&&!isBox(v.model)&&!isRT(v.model)&&LB(v.model)+CHAMBERS[v.model].H/12+LC(v.model)>v.depth+1e-6) err=`The ${v.model} needs ${(LB(v.model)+CHAMBERS[v.model].H/12+LC(v.model)).toFixed(2)} ft of depth with ${Math.round(LB(v.model)*12)}″ bedding and ${Math.round(LC(v.model)*12)}″ cover. Reduce cover or bedding, or add depth.`;
+  else if(!v.solo&&!isTrap(v.model)&&LC(v.model)*12+1e-6<leftSpec(v.model).stoneAbove) err=`Cover over the ${v.model} must be at least ${leftSpec(v.model).stoneAbove}″, because that includes the ${leftSpec(v.model).stoneAbove}″ of stone above the product.`;
+  else if(!v.solo&&isTrap(v.model)&&!v.trapH&&LB(v.model)+TRAPS[v.model].slabs*TRAP_SLAB+TRAPS[v.model].minH+LC(v.model)>v.depth+1e-6) err=`Even the shortest ${v.model} needs ${(LB(v.model)+TRAPS[v.model].slabs*TRAP_SLAB+TRAPS[v.model].minH+LC(v.model)).toFixed(2)} ft with this bedding and cover. Reduce cover or bedding, or add depth.`;
+  else if(!v.solo&&isTrap(v.model)&&v.trapH&&LB(v.model)+TRAPS[v.model].slabs*TRAP_SLAB+v.trapH+LC(v.model)>v.depth+1e-6) err=`A ${v.model} at ${fmtFtIn(v.trapH)} inside needs ${(LB(v.model)+TRAPS[v.model].slabs*TRAP_SLAB+v.trapH+LC(v.model)).toFixed(2)} ft with this bedding and cover. Lower the height, reduce cover, or add depth.`;
+  else if(!v.solo&&isBox(v.model)&&!v.layers&&aquaAutoLayers(v.depth)<0.5) err=`AquaBox needs at least ${(LB('AquaBox')+AQUA.layerH/2+LC('AquaBox')).toFixed(2)} ft for a half layer with this bedding and cover.`;
+  else if(!v.solo&&isBox(v.model)&&v.layers&&LB('AquaBox')+v.layers*AQUA.layerH+LC('AquaBox')>v.depth+1e-6) err=`${v.layers} AquaBox layers need ${(LB('AquaBox')+v.layers*AQUA.layerH+LC('AquaBox')).toFixed(2)} ft with this bedding and cover. Choose fewer layers or add depth.`;
+  else if(!v.solo&&isRT(v.model)&&!v.rtN&&rtAutoN(v.model,v.depth)<1) err=`Even a ${rtName(v.model,1)} ${v.model} needs ${(LB(v.model)+rtH(v.model,1)/12+LC(v.model)).toFixed(2)} ft with this bedding and cover. Reduce cover or add depth.`;
+  else if(!v.solo&&isRT(v.model)&&v.rtN&&LB(v.model)+rtH(v.model,v.rtN)/12+LC(v.model)>v.depth+1e-6) err=`A ${rtName(v.model,v.rtN)} ${v.model} (${rtH(v.model,v.rtN).toFixed(1)}″) needs ${(LB(v.model)+rtH(v.model,v.rtN)/12+LC(v.model)).toFixed(2)} ft with this bedding and cover. Pick a shorter module or add depth.`;
+  else if(!v.solo&&isCIP(v.model)&&cipOD(cipD(v.model))+LC(v.model)>v.depth+1e-6) err=`A ${cipD(v.model)}″ cast-in-place pipe (${cipWall(cipD(v.model)).toFixed(1)}″ wall) needs ${(cipOD(cipD(v.model))+LC(v.model)).toFixed(2)} ft of depth with ${Math.round(LC(v.model)*12)}″ cover. Choose a smaller diameter, reduce cover, or add depth.`;
+  else if(!v.solo&&!isCIP(v.model)&&!isTrap(v.model)&&!isBox(v.model)&&!isRT(v.model)&&LB(v.model)+CHAMBERS[v.model].H/12+LC(v.model)>v.depth+1e-6) err=`The ${v.model} needs ${(LB(v.model)+CHAMBERS[v.model].H/12+LC(v.model)).toFixed(2)} ft of depth with ${Math.round(LB(v.model)*12)}″ bedding and ${Math.round(LC(v.model)*12)}″ cover. Reduce cover or bedding, or add depth.`;
   else if(CB()+v.dia/12+CC(v.dia)>v.depth+1e-6) err=`A ${v.dia}″ CMP needs ${(CB()+v.dia/12+CC(v.dia)).toFixed(2)} ft of depth with ${Math.round(CB()*12)}″ bedding and ${Math.round(CC(v.dia)*12)}″ cover. Choose a smaller diameter, reduce cover, or add depth.`;
-  else if(v._sp.some(x=>x!=null&&(!isFinite(x)||x<0||x>120))) err='Spacing and side excavation must be between 0 and 120 inches.';
+  else if((v.solo?v._sp.slice(2):v._sp).some(x=>x!=null&&(!isFinite(x)||x<0||x>120))) err='Spacing and side excavation must be between 0 and 120 inches.';
   else if(!isFinite(+inputs.ow.value)||+inputs.ow.value<0||+inputs.ow.value>20) err='Overdig width must be between 0 and 20 ft per side.';
   else if(!isFinite(+inputs.uc.value)||+inputs.uc.value<0||+inputs.uc.value>60) err='Undercut must be between 0 and 60 inches.';
-  else if(isCrate(v.model)&&(!isFinite(v.geo)||v.geo<0)) err='Geotextile price must be zero or more.';
-  else if(['ch','cmp','exc','stone'].some(k=>!isFinite(v[k])||v[k]<0)) err='Prices must be zero or more.';
-  else if(v.chPM==='total'&&(!isFinite(v.chTot)||v.chTot<0)) err=`Enter a total ${v.model} material price.`;
-  else if(v.chPM==='unit'&&(!CHAMBERS[v.model]||![v.chUnit,v.capUnit].every(x=>isFinite(x)&&x>=0))) err=`Enter the ${v.model} price per chamber and per end cap.`;
+  else if(!v.solo&&isCrate(v.model)&&(!isFinite(v.geo)||v.geo<0)) err='Geotextile price must be zero or more.';
+  else if((v.solo?['cmp','exc','stone']:['ch','cmp','exc','stone']).some(k=>!isFinite(v[k])||v[k]<0)) err='Prices must be zero or more.';
+  else if(!v.solo&&v.chPM==='total'&&(!isFinite(v.chTot)||v.chTot<0)) err=`Enter a total ${v.model} material price.`;
+  else if(!v.solo&&v.chPM==='unit'&&(!CHAMBERS[v.model]||![v.chUnit,v.capUnit].every(x=>isFinite(x)&&x>=0))) err=`Enter the ${v.model} price per chamber and per end cap.`;
+  else if(!(v.solo?[v.cr]:[v.lr,v.cr]).every(x=>isFinite(x)&&x>0&&x<=1e6)) err='Installation rates must be more than zero.';
   else if(v.cmpPM==='total'&&(!isFinite(v.cmpTot)||v.cmpTot<0)) err='Enter a total Contech CMP material price.';
   return {v,err};
 }
 let pvCache={};
 function preview(){
   syncModeFields();
+  if(typeof syncSolo==='function') syncSolo();
   if(estReady) estStatus();
   const {v,err}=readInputs();
   markBestDia();
@@ -3600,15 +3690,15 @@ function preview(){
       $('hCVoid').textContent=noStoneC?'Not used: solid pipe counts the pipe volume only':`Share of the stone that holds water · ${Math.round((cm.storage-cm.prodVol)).toLocaleString()} cf in stone`;
       if(!noStoneL&&(v.lv<0.3||v.lv>0.45)) w.push(`${v.model} stone voids of ${Math.round(v.lv*100)}% are outside the usual 30–45% for clean crushed stone.`);
       if(!noStoneC&&(v.cv<0.3||v.cv>0.45)) w.push(`CMP stone voids of ${Math.round(v.cv*100)}% are outside the usual 30–45% for clean crushed stone.`); }
-    $('warnMsg').textContent=w.join(' '); }
+    $('warnMsg').textContent=(v.solo?w.filter(x=>/^(CMP|Contech)/.test(x)):w).join(' '); }
   $('pvCmT').textContent=v.dia+'″ '+CMP_TYPES[v.cmpType].name+' CMP bed'; $('lblCmMat').textContent=v.dia+'″ CMP';
   $('assumeCm').textContent=cmAssume(v.dia,v.cmpType);
   $('fldRT').hidden=!isRT(v.model);
   if(isRT(v.model)) $('fldRT').querySelector('label').textContent=isMV(v.model)?'MODvault layers (stacked)':'R-Tank module height';
   $('fldGeo').hidden=!isCrate(v.model);
   if(isCrate(v.model)) $('hGeo').textContent=`Wraps top, bottom and all 4 sides of the module block: ${Math.round(ch.geoSF).toLocaleString()} sf incl. 10% laps ≈ ${fmt$(ch.geoSF*(isFinite(v.geo)?v.geo:0))}`;
-  if(isRT(v.model)) $('rtHint').textContent=`using ${ch.cfgName} · ${ch.hIn.toFixed(1)}″`;
-  $('assumeCh').textContent=isCIP(v.model)?cipAssume(v.model,ch):isRT(v.model)?rtAssume(v.model,ch):isBox(v.model)?aquaAssume(ch):isTrap(v.model)?trapAssume(v.model,ch):chAssume(v.model);
+  if(isRT(v.model)&&!v.solo) $('rtHint').textContent=`using ${ch.cfgName} · ${ch.hIn.toFixed(1)}″`;
+  $('assumeCh').textContent=v.solo?'Comparable product is off: this estimate prices Contech CMP on its own.':isCIP(v.model)?cipAssume(v.model,ch):isRT(v.model)?rtAssume(v.model,ch):isBox(v.model)?aquaAssume(ch):isTrap(v.model)?trapAssume(v.model,ch):chAssume(v.model);
   $('fldLayers').hidden=!isBox(v.model);
   if(isBox(v.model)) $('layersHint').textContent=`using ${ch.layers}`;
   $('fldTrapH').hidden=!isTrap(v.model);
@@ -3623,6 +3713,14 @@ function preview(){
   }
   $('pvCh2').textContent=`${ch.mv?ch.pieces.toLocaleString()+' modules ('+ch.cells.toLocaleString()+' columns × '+ch.cfgName+')':ch.n+' '+ch.unit} in ${ch.shaped?ch.nRuns+' runs':ch.R+' rows × '+ch.C} · ${ch.bedW.toFixed(1)} × ${ch.bedL.toFixed(1)} ft · ${Math.round(ch.storage).toLocaleString()} cf installed · ${Math.round(ch.cov*12)}″ cover · dig ${ch.excD.toFixed(2)} ft`;
   $('pvCm2').textContent=`${cm.n} sticks in ${cm.shaped?cm.nRuns+' runs, longest '+cm.runL+' ft':cm.B+' barrel'+(cm.B>1?'s':'')+' × '+cm.runL+' ft'} · ${+cm.bedW.toFixed(1)} × ${+cm.bedL.toFixed(1)} ft · ${Math.round(cm.storage).toLocaleString()} cf installed · ${Math.round(cm.cov*12)}″ cover · dig ${cm.excD.toFixed(2)} ft`;
+  { const f1=x=>(+x).toLocaleString('en-US',{maximumFractionDigits:1});
+    const one=(side,S,val,u,ids)=>{ const sp=rateSpec(side,side==='ch'?v.model:null), pd=perDayPc(val,u,sp.lf);
+      const n=side==='cmp'?S.n:S.kind==='trap'||(S.rt&&S.mv)?S.pieces:S.n, days=n/pd, unitTxt=u==='lf'?'LF':sp.unit;
+      const eq=sp.lf&&sp.pc?(u==='lf'?` = ${f1(pd)} ${sp.unit}/day.`:` = ${f1(Math.round(pd*sp.lf))} LF/day${side==='ch'?' of chamber row':''}.`):'';
+      $(ids[0]).textContent=`${unitTxt}/day`;
+      $(ids[1]).textContent=`${f1(val)} ${unitTxt}/day · ≈ ${days.toFixed(1)} days`;
+      $(ids[2]).textContent=`${eq.trim()} ${n.toLocaleString()} ${sp.unit} ≈ ${days.toFixed(1)} crew-days of 8 hr. Default ${f1(u==='lf'?Math.round(sp.def*sp.lf):sp.def)} ${unitTxt}/day (assumed: ${sp.note}). Changes install time only; labor isn’t priced.`.trim(); };
+    one('ch',ch,v.lr,v.lrU,['lrUnitT','rateLblL','hLRate']); one('cmp',cm,v.cr,v.crU,['crUnitT','rateLblC','hCRate']); }
   renderAcc('ch',ch); renderAcc('cmp',cm);
   $('bcLblL').textContent=`${$('inLBed').value||0}″ bedding · ${$('inLCov').value||0}″ cover`;
   $('bcLblC').textContent=`${$('inCBed').value||0}″ bedding · ${$('inCCov').value||0}″ cover`;
@@ -3673,6 +3771,11 @@ $('inIso').addEventListener('change',e=>{ const x=parseInt(e.target.value,10); A
   preview(); })));
 function applyLeftDefaults(){ const m=inputs.model.value, s=leftSpec(m), sp=spacingSpec(m); inputs.lb.value=s.bed; inputs.lc.value=s.cov; inputs.lg.value=sp.gap; inputs.le.value=sp.side;
   unitEdited=false; setUnitDefaults(true); $('pmUnitL').hidden=!CHAMBERS[m];
+  { const rs=rateSpec('ch',m), cur=document.querySelector('input[name=lrU]:checked').value; let u=cur;
+    if(u==='lf'&&!rs.lf) u='pc'; if(u==='pc'&&!rs.pc) u='lf';
+    document.querySelector(`input[name=lrU][value=${u}]`).checked=true;
+    $('lrLfL').hidden=!rs.lf; $('lrPcL').hidden=!rs.pc; $('lrPcT').textContent=rs.unit[0].toUpperCase()+rs.unit.slice(1)+'/day';
+    inputs.lr.value=u==='lf'?Math.round(rs.def*rs.lf):rs.def; }
   if(!CHAMBERS[m]&&document.querySelector('input[name=chPM]:checked').value==='unit'){ document.querySelector('input[name=chPM][value=cf]').checked=true; syncChPM(); }
   if(isRT(m)) inputs.rtN.innerHTML='<option value="">Tallest that fits the depth</option>'+Array.from({length:RTANK[m].nMax},(_,i)=>`<option value="${i+1}">${rtName(m,i+1)} · ${rtH(m,i+1).toFixed(1)}″ · ${(rtBed(1,1,9,m,i+1).perMod).toFixed(2)} cf each</option>`).join(''); }
 function applyCmpDefaults(){ const d=parseInt(inputs.dia.value,10), s=cmpSpec(d); inputs.cb.value=s.bed; inputs.cc.value=s.cov; inputs.cg.value=Math.round(cmpGap(d)*12); inputs.ce.value=12; }
@@ -3715,7 +3818,7 @@ $('assume').innerHTML=[
  'Overdig options add excavation only: extra width per side and sloped walls are backfilled with native soil; undercut below the bedding is replaced with stone. The 3D view shows the bed itself, not the overdig.',
  'Material can be priced per cf of storage or as a total known price for each product. A total price is spread over the build in the animation, and the summary\'s $ per cf divides it by the storage each bed actually holds.',
  'Excavation and stone are priced per cubic yard (27 cf). Quantities on the counters stay in cubic feet.',
- 'Production rates: excavation 2,500 cf/hr and stone 1,800 cf/hr for both crews. Chambers are hand-set at 14/hr and pipe is crane-set at 3 sticks/hr.',
+ 'Production rates: excavation 2,500 cf/hr and stone 1,800 cf/hr for both crews. Chambers are hand-set at 14/hr and pipe is crane-set at 3 sticks/hr. Each product panel has an Installation rate you can change, per 8-hour day in pieces or LF; it changes install time only, since labor is not priced.',
  'Manifolds, headers, fabric and native backfill above the stone are not included.',
  '<b>Where the numbers come from:</b> every product value traces to a public manufacturer or agency document, and anything not published is labeled as an assumption. <button type="button" class="linkbtn" data-src-open>See all sources &amp; methods</button>'
 ].map(s=>`<li>${s}</li>`).join('');
@@ -3745,7 +3848,7 @@ $('setupForm').addEventListener('submit',e=>{
   const instant=instantMode; instantMode=false;
   e.preventDefault();
   const {v,err}=readInputs(); if(err){ $('err').textContent=err; return; }
-  const rebuild=!W||layoutKey(v)!==layoutKey(params);
+  const rebuild=!W||layoutKey(v)!==layoutKey(params)||[v.lr,v.lrU,v.cr,v.crU].join()!==[params.lr,params.lrU,params.cr,params.crU].join();
   Object.assign(params,v);
   if(rebuild){
     if(W) W.dispose();
@@ -3759,8 +3862,8 @@ $('setupForm').addEventListener('submit',e=>{
   simT=0; running=true; $('analyze').hidden=true; $('summaryBtn').hidden=false;
   document.body.classList.remove('setup'); $('setup').hidden=true;
   $('banner').textContent=params.mode==='footprint'
-    ? `Both crews start at hour 0 · ${fpDesc(params)} · ${params.depth} ft available depth`
-    : `Both crews start at hour 0 · ${Math.round(params.req).toLocaleString()} cf required · ${params.depth} ft available depth`;
+    ? `${params.solo?'Contech crew starts':'Both crews start'} at hour 0 · ${fpDesc(params)} · ${params.depth} ft available depth`
+    : `${params.solo?'Contech crew starts':'Both crews start'} at hour 0 · ${Math.round(params.req).toLocaleString()} cf required · ${params.depth} ft available depth`;
   if(instant){ simT=W.T_END; setPlaying(false); goView('overview',true); openSummary(); }
   else setPlaying(true);
 });
@@ -3800,6 +3903,7 @@ function openAnalysis(){
       <td>${d!==cur?`<button type="button" data-run="${d}">Run ${d}″ now</button>`:''}</td></tr>`;
   }).join('');
   $('anNote').textContent=`Fits means bedding + pipe + cover fits within the ${params.depth} ft available${params.mode==='footprint'?' and at least one barrel fits the footprint width':''}. Each size keeps your ${Math.round(CC(cur)*12)}″ cover, raised to Contech's minimum where needed (12″ up to 96″, 18″ from 102″). Totals use your current excavation, stone and CMP prices${params.cmpPM==='total'?'; other diameters use the $/cf implied by your total CMP price':''}.`;
+  if(params.solo) $('anLede').textContent=$('anLede').textContent.replace(/ [^.]*comparison total:.*$/,'');
   $('analysis').hidden=false;
   try{ $('anClose').focus({preventScroll:true}); }catch(e){}
 }
@@ -3819,6 +3923,8 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('analysis').hid
 /* ================= SUMMARY COMPARISON ================= */
 function openSummary(){
   setPlaying(false);
+  $('sumTitle').textContent='Summary comparison'; $('sumScore').classList.remove('solo'); document.querySelector('#summary .legend2').hidden=false;
+  if(params.solo) return openSummarySolo();
   const CH=W.CH, CM=W.CM, ex=params.exc/27, st=params.stone/27;
   const bCh=storageBasis(CH), bCm=storageBasis(CM);
   const totCh=finalTotal(CH,'ch'), totCm=finalTotal(CM,'cmp');
@@ -3841,7 +3947,7 @@ function openSummary(){
     {k:'Material cost',s:matDesc('ch')+' vs '+matDesc('cmp'),a:matCost(CH,'ch'),b:matCost(CM,'cmp'),f:fmt$,low:true},
     {k:'Accessories & connections',s:(ACCST.use==='det'?'Detention':'Infiltration')+' · budget prices',a:accCost(CH,'ch'),b:accCost(CM,'cmp'),f:fmt$,low:true},
     {k:'Cost per cf stored',s:'Total ÷ installed storage',a:totCh/CH.storage,b:totCm/CM.storage,f:v=>'$'+v.toFixed(2),low:true},
-    {k:'Install duration',s:'Crew hours, dig to backfill',a:CH.t4,b:CM.t4,f:v=>v.toFixed(1)+' hr',low:true},
+    {k:'Install duration',s:`Crew hours, dig to backfill · installing ${rateTxt('ch')} vs ${rateTxt('cmp')}`,a:CH.t4,b:CM.t4,f:v=>v.toFixed(1)+' hr',low:true},
     {k:CH.kind==='cip'?'Pipe to place':'Pieces to set',s:(CH.kind==='cip'?'Linear ft slip-formed':CH.kind==='trap'?'Precast pieces':CH.rt?'Modules':CH.kind==='box'?'Half modules':'Chambers + end caps')+' vs 20 ft sticks',a:CH.pieces,b:CM.n,f:v=>Math.round(v).toLocaleString(),low:true}
   ];
   let wa=0,wb=0;
@@ -3858,7 +3964,7 @@ function openSummary(){
   $('sumRows').innerHTML=`<div class="sumhead"><span>Measure</span><span class="l">${nCh}</span><span style="text-align:center">Advantage</span><span class="r">${nCm}</span></div>`+html;
   { const el=$('sumCip'); if(el){ el.hidden=CH.kind!=='cip'; if(CH.kind==='cip'){ const t=cipTraffic(CH);
     el.innerHTML=`<h3>Cure time before traffic<span>Blu-Cor cast-in-place · projected from this project's size</span></h3><div class="cipgrid"><div class="cipbig"><b>≈ ${t.typ} days</b><small>first pour to traffic</small></div><ol>`
-      +`<li><b>${t.cast} day${t.cast>1?'s':''}</b> slip-forming ${Math.round(CH.lf).toLocaleString()} lf at ${CIP_DAY} lf/day with one spread</li>`
+      +`<li><b>${t.cast} day${t.cast>1?'s':''}</b> slip-forming ${Math.round(CH.lf).toLocaleString()} lf at ${Math.round(CH.lfPerDay||CIP_DAY)} lf/day with one spread</li>`
       +`<li><b>${CIP_CURE_TYP} days</b> for the last pour to reach 3,000 psi. Mesa 620 allows no final backfill or compaction before then and requires 7 days of humid curing</li>`
       +`<li><b>${t.bf} day${t.bf>1?'s':''}</b> of final backfill and compaction to grade (${Math.round(CH.cov*12)}″ cover)</li></ol></div>`
       +`<p class="hint2">Range ${t.fast} to ${t.slow} days: 3 days with a high-early mix proven by cylinder breaks, up to 28 days if the Class A mix only reaches 3,000 psi at its 28-day test. Contech CMP has no cure wait: it can take traffic once backfill and minimum cover are in place.</p>`; } } }
@@ -3891,13 +3997,13 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('summary').hidd
 function openVoidImpact(){
   const {v,err}=readInputs();
   if(err){ $('err').textContent=err; return; }
-  const usesL=!(isTrap(v.model)||isRT(v.model)||isCIP(v.model)), usesC=v.cmpType!=='solid';
+  const usesL=!v.solo&&!(isTrap(v.model)||isRT(v.model)||isCIP(v.model)), usesC=v.cmpType!=='solid';
   const scale=document.querySelector('input[name=viMat]:checked').value==='qty';
   const ref=layouts(v);                    // your current inputs
-  const top=Math.min(60,Math.max(40,Math.round(v.lv*100),Math.round(v.cv*100)));
+  const top=Math.min(60,Math.max(40,v.solo?0:Math.round(v.lv*100),Math.round(v.cv*100)));
   // 2% steps from the top value down to 20%, always keeping the user's own void inputs as rows
   const pset=new Set([top]); for(let q=top-(top%2);q>=20;q-=2) pset.add(q);
-  [v.lv,v.cv].forEach(x=>{ const q=Math.round(x*100); if(q>=20&&q<=top) pset.add(q); });
+  (v.solo?[v.cv]:[v.lv,v.cv]).forEach(x=>{ const q=Math.round(x*100); if(q>=20&&q<=top) pset.add(q); });
   const pcts=[...pset].sort((a,b)=>b-a);
   const matOf=(S,side,R)=>{ if(side==='ch'&&v.chPM==='unit'&&S.kind==='chamber') return unitMat(S,v); const basis=v.mode==='footprint'?S.storage:v.req;
     let m=(side==='ch'?v.chPM:v.cmpPM)==='total'?(side==='ch'?v.chTot:v.cmpTot):basis*(side==='ch'?v.ch:v.cmp);
@@ -3931,6 +4037,9 @@ function openVoidImpact(){
     ? 'Material scales with the amount of product needed, at the unit price implied by your current material price. '
     : 'Material is priced per cf of required storage, as in the main comparison, so it does not change with the void ratio; switch to "Scales with product needed" to price the extra product. ')
     +'Excavation, stone and fabric are recalculated for each layout. Changes are compared with your current inputs.';
+  { const so=!!v.solo, ths=document.querySelectorAll('#voidImpact thead th'); ths[1].hidden=so; ths[3].hidden=so;
+    if(so){ document.querySelectorAll('#viBody tr').forEach(tr=>{ tr.children[1].remove(); tr.lastElementChild.remove(); });
+      $('viLede').textContent=$('viLede').textContent.replace('around both products','around the Contech pipe').replace('more product is needed','more pipe is needed'); } }
   $('voidImpact').hidden=false;
   try{ $('viClose').focus({preventScroll:true}); }catch(e){}
 }
@@ -3944,8 +4053,8 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('voidImpact').h
 // Each input is stored as its raw form value, so loading restores the setup exactly and the tool recalculates; the totals kept with an estimate are a snapshot from save time.
 // Nothing is sent anywhere: no server, no network calls.
 const EST_KEY='contech-storage-comparison/estimates/v1', EST_FORMAT=1, EST_APP='Contech Storage Comparison';
-const EST_FIELDS=['inReq','inL','inW','inDepth','inExc','inStone','inOw','inSlope','inUc','inModel','inLayers','inRT','inTrapH','inCh','inChTot','inChUnit','inCapUnit','inGeo','inLVoid','inLBed','inLCov','inLGap','inLSide','inDia','inCType','inCmp','inCmpTot','inCVoid','inCBed','inCCov','inCGap','inCSide','inShL','inShW','inShA','inShCell'];
-const EST_RADIOS=['mode','shp','accUse','chPM','cmpPM'];
+const EST_FIELDS=['inReq','inL','inW','inDepth','inExc','inStone','inOw','inSlope','inUc','inModel','inLayers','inRT','inTrapH','inCh','inChTot','inChUnit','inCapUnit','inLRate','inCRate','inGeo','inLVoid','inLBed','inLCov','inLGap','inLSide','inDia','inCType','inCmp','inCmpTot','inCVoid','inCBed','inCCov','inCGap','inCSide','inShL','inShW','inShA','inShCell'];
+const EST_RADIOS=['mode','shp','accUse','chPM','cmpPM','lrU','crU'];
 const EST_CELLS=new RegExp('^[01]{'+GRID_N*GRID_N+'}$');
 const ACC_IDS=new Set(Object.values(ACC).flat().concat(ACC_COMMON).map(x=>x.id));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3975,7 +4084,7 @@ function estClean(e){
   const savedAt=isoOk(e.savedAt)||new Date().toISOString();
   return {id:typeof e.id==='string'&&/^[\w-]{1,40}$/.test(e.id)?e.id:estId(), name, notes:String(e.notes==null?'':e.notes).replace(/\s+/g,' ').trim().slice(0,200),
     created:isoOk(e.created)||savedAt, savedAt,
-    state:{radios,fields,cells:typeof st.cells==='string'&&EST_CELLS.test(st.cells)?st.cells:null,acc:{iso:isFinite(iso)?Math.min(Math.max(iso,0),20):1,ch:acc('ch'),cmp:acc('cmp')}},
+    state:{cmp:st.cmp!==false,radios,fields,cells:typeof st.cells==='string'&&EST_CELLS.test(st.cells)?st.cells:null,acc:{iso:isFinite(iso)?Math.min(Math.max(iso,0),20):1,ch:acc('ch'),cmp:acc('cmp')}},
     result:res?{ch:String(res.ch||'').slice(0,80),cm:String(res.cm||'').slice(0,80),desc:String(res.desc||'').slice(0,200),totCh:num(res.totCh),totCm:num(res.totCm)}:null};
 }
 function estAll(){
@@ -3990,7 +4099,7 @@ function estPut(list){   // true when the list is kept in the browser, false whe
 function estState(){
   const fields={}, radios={}; EST_FIELDS.forEach(id=>{ fields[id]=$(id).value; }); EST_RADIOS.forEach(n=>{ radios[n]=radioVal(n); });
   const cp=o=>JSON.parse(JSON.stringify(o||{}));
-  return {radios,fields,cells:SHP.cells.join(''),acc:{iso:ACCST.iso,ch:cp(ACCST.ch),cmp:cp(ACCST.cmp)}};
+  return {cmp:$('inCompare').checked,radios,fields,cells:SHP.cells.join(''),acc:{iso:ACCST.iso,ch:cp(ACCST.ch),cmp:cp(ACCST.cmp)}};
 }
 const estSig=st=>{ const c=estClean({name:'x',state:st}); return c?canon(c.state):''; };
 // Totals for the inputs now in the form, the same way the summary works them out
@@ -3999,9 +4108,9 @@ function estResult(v){
   const {ch,cm}=pvCache[key]; if(!ch||!cm) return null;
   const mat=(S,side)=>side==='ch'&&v.chPM==='unit'&&S.kind==='chamber'?unitMat(S,v):(side==='ch'?v.chPM:v.cmpPM)==='total'?(side==='ch'?v.chTot:v.cmpTot):(v.mode==='footprint'?S.storage:v.req)*(side==='ch'?v.ch:v.cmp);
   const tot=(S,side)=>S.exc*v.exc/27+S.stone*v.stone/27+mat(S,side)+(S.crate?S.geoSF*v.geo:0)+accCost(S,side);
-  return {ch:[ch.brand,v.model].filter(Boolean).join(' '),cm:`Contech ${v.dia}″ ${CMP_TYPES[v.cmpType].name} CMP`,
+  return {ch:v.solo?'':[ch.brand,v.model].filter(Boolean).join(' '),cm:`Contech ${v.dia}″ ${CMP_TYPES[v.cmpType].name} CMP`,
     desc:`${v.mode==='footprint'?fpDesc(v):Math.round(v.req).toLocaleString()+' cf required'} · ${v.depth} ft deep · ${ACCST.use==='det'?'Detention':'Infiltration'}`,
-    totCh:tot(ch,'ch'),totCm:tot(cm,'cmp')};
+    totCh:v.solo?null:tot(ch,'ch'),totCm:tot(cm,'cmp')};
 }
 // Put a saved state back into the form. Product first, so its defaults and option lists are in place before the saved values go on top.
 function estApply(st){
@@ -4014,6 +4123,7 @@ function estApply(st){
   applyCmpDefaults();
   EST_FIELDS.forEach(id=>{ if(id==='inModel'||id==='inDia'||f[id]==null) return; const el=$(id);
     if(el.tagName==='SELECT'){ if(hasOpt(el,f[id])) el.value=f[id]; } else el.value=f[id]; });
+  $('inCompare').checked=st.cmp!==false;
   if(st.cells){ SHP.cells=st.cells.split('').map(Number); if(SHP.sync) SHP.sync(); }
   const a=st.acc||{}; ACCST.use=radioVal('accUse')||'inf'; ACCST.iso=a.iso!=null?a.iso:1; $('inIso').value=ACCST.iso;
   ACCST.ch=JSON.parse(JSON.stringify(a.ch||{})); ACCST.cmp=JSON.parse(JSON.stringify(a.cmp||{}));
@@ -4041,7 +4151,7 @@ function estRender(hl){
   $('estList').innerHTML=list.length?list.map(e=>{ const r=e.result;
     return `<div class="estrow${e.id===cur?' cur':''}${e.id===hl?' hl':''}" data-id="${esc(e.id)}">
       <div class="estinfo"><b>${esc(e.name)}</b><span class="when">Saved ${esc(fmtWhen(e.savedAt))}${e.id===cur?' · open now':''}</span>${e.notes?`<span class="desc">${esc(e.notes)}</span>`:''}${r?`<span class="desc">${esc(r.desc)}</span>
-        <span class="tots"><span class="l">${esc(r.ch)}${r.totCh!=null?' <b>'+fmt$(r.totCh)+'</b>':''}</span><span class="r">${esc(r.cm)}${r.totCm!=null?' <b>'+fmt$(r.totCm)+'</b>':''}</span></span>`:''}</div>
+        <span class="tots"><span class="l">${r.ch?esc(r.ch):'Contech only'}${r.totCh!=null?' <b>'+fmt$(r.totCh)+'</b>':''}</span><span class="r">${esc(r.cm)}${r.totCm!=null?' <b>'+fmt$(r.totCm)+'</b>':''}</span></span>`:''}</div>
       <div class="estact"><button type="button" class="estbtn" data-act="load" aria-label="Load ${esc(e.name)}">Load</button><button type="button" data-act="dl" aria-label="Download ${esc(e.name)} as a file">Download</button><button type="button" class="del" data-act="del" aria-label="Delete ${esc(e.name)}">Delete</button></div></div>`; }).join('')
     :'<div class="estempty">No saved estimates yet. Save the one above, or open a file a colleague sent you.</div>';
   $('estDlAll').hidden=list.length<2;
@@ -4058,9 +4168,10 @@ function openEst(focusList){
   const {v,err}=readInputs(); estCheck={v,err};
   const res=err?null:estResult(v); estCheck.res=res;
   const proj=$('inProj').value.trim();
-  $('estName').value=proj||(estCur&&estCur.name)||(res?`${v.model} vs ${v.dia}″ CMP · ${v.mode==='footprint'?fpDesc(v):Math.round(v.req).toLocaleString()+' cf'}`:'');
+  $('estName').value=proj||(estCur&&estCur.name)||(res?`${v.solo?'Contech':v.model+' vs'} ${v.dia}″ CMP · ${v.mode==='footprint'?fpDesc(v):Math.round(v.req).toLocaleString()+' cf'}`:'');
   $('estNotes').value=estCur&&(!proj||proj===estCur.name)?estCur.notes||'':'';
   $('estNow').innerHTML=err?`<span class="bad">Fix this in the inputs before saving: ${esc(err)}</span>`
+    :res&&!res.ch?`Saves every input on the setup screen: <b>${esc(res.cm)}</b> on its own · ${esc(res.desc)}. Total now <b>${fmt$(res.totCm)}</b>.`
     :res?`Saves every input on the setup screen: <b>${esc(res.ch)}</b> vs <b>${esc(res.cm)}</b> · ${esc(res.desc)}. Totals now <b>${fmt$(res.totCh)}</b> vs <b>${fmt$(res.totCm)}</b>.`
     :'<span class="bad">One of the products does not fit these inputs, so there is nothing to save yet.</span>';
   $('estSave').disabled=$('estDl').disabled=!!err||!res;
@@ -4210,19 +4321,19 @@ const SRC_GROUPS=[
     {t:'Crushed stone and sand and gravel in the fourth quarter 2025 (Mineral Industry Surveys)',p:'U.S. Geological Survey',k:'Federal statistics',u:'https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-2025q4-conag.pdf',use:'Crushed stone value and tonnage for 2025 by Census region: the quarry price behind the stone numbers in the cost guide.'},
     {t:'Regional Price Parities by state, all items',p:'U.S. Bureau of Economic Analysis, via FRED',k:'Federal statistics',u:'https://fred.stlouisfed.org/release/tables?rid=403&eid=233639',use:'Each state’s 2025 price level relative to the U.S., used to scale the excavation price in the cost guide.'},
     {t:'Conversion factors for construction materials and common minerals',p:'New Mexico Energy, Minerals and Natural Resources Department',k:'Agency table',u:'https://www.emnrd.nm.gov/mmd/wp-content/uploads/sites/5/ConvFctrs.pdf',use:'1.3 short tons per cubic yard for limestone, used to turn quarry prices per ton into prices per cubic yard.'}],
-   asm:['Prices you can change: excavation $20.25/cy, stone $30/cy, material $7/cf (comparable) and $8/cf (CMP). Enter local numbers for a real bid.','Stone voids default to 40% for both products (clean crushed stone is usually 30–45%).','Geotextile $0.30/sf from bulk 8 oz Class 2 non-woven pricing (about $0.24–0.40/sf), plus 10% for laps.','Production for both crews: excavation 2,500 cf/hr and stone 1,800 cf/hr.','Every accessory unit price is a budget placeholder to replace with a quote.','Cost guide: stone delivery of $8/cy typical ($4–15/cy range) is added to the quarry price; excavation starts from the tool’s $20.25/cy default (a Contech field figure, not published), scaled by state price level, with −25% to +40% for site conditions.']}
+   asm:['Prices you can change: excavation $20.25/cy, stone $30/cy, material $7/cf (comparable) and $8/cf (CMP). Enter local numbers for a real bid.','Stone voids default to 40% for both products (clean crushed stone is usually 30–45%).','Geotextile $0.30/sf from bulk 8 oz Class 2 non-woven pricing (about $0.24–0.40/sf), plus 10% for laps.','Production for both crews: excavation 2,500 cf/hr and stone 1,800 cf/hr.','Installation rates default to the assumed hourly rates × an 8-hour day; reps can enter their own per day in pieces or LF in each product panel. They change install time only.','Every accessory unit price is a budget placeholder to replace with a quote.','Cost guide: stone delivery of $8/cy typical ($4–15/cy range) is added to the quarry price; excavation starts from the tool’s $20.25/cy default (a Contech field figure, not published), scaled by state price level, with −25% to +40% for site conditions.']}
 ];
 const srcGroupOf=m=>isCIP(m)?'cip':m==='AquaBox'?'aquabox':isMV(m)?'modvault':RTANK[m]?'rtank':isTrap(m)?'stormtrap':'stormtech';
 const srcLinks=g=>g.docs.reduce((a,d)=>a+(d.u?1:0)+(d.more?d.more.length:0),0);
 let srcFilter='this', srcOpener=null;
-function srcVisible(){ const m=inputs.model.value, here=new Set([srcGroupOf(m),'contech','general']);
+function srcVisible(){ const m=inputs.model.value, here=new Set($('inCompare').checked?[srcGroupOf(m),'contech','general']:['contech','general']);
   return {here,list:SRC_GROUPS.filter(g=>srcFilter==='all'||(srcFilter==='this'?here.has(g.id):g.id===srcFilter))}; }
 function srcRender(){
   const {here,list}=srcVisible(), m=inputs.model.value;
   const ext='<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2H2v8h8V7.5M7 2h3v3M10 2 5.5 6.5"/></svg>';
   const chips=[['this','This comparison'],['all','All sources']].concat(SRC_GROUPS.map(g=>[g.id,g.name.replace(/ \(.*\)$/,'').replace(' (Blu-Cor · MAG 620)','')]));
   $('srcChips').innerHTML=chips.map(([id,l])=>`<button type="button" role="radio" aria-checked="${srcFilter===id}" data-f="${id}">${esc(l)}</button>`).join('');
-  $('srcLede2').textContent=srcFilter==='this'?`Showing the sources behind this comparison: ${[SRC_GROUPS.find(g=>g.id===srcGroupOf(m)).name.replace(/ \(.*\)$/,''),'Contech CMP','earthwork and pricing'].join(', ')}.`:'';
+  $('srcLede2').textContent=srcFilter==='this'&&!$('inCompare').checked?'Showing the sources behind this Contech CMP estimate: Contech CMP, earthwork and pricing.':srcFilter==='this'?`Showing the sources behind this comparison: ${[SRC_GROUPS.find(g=>g.id===srcGroupOf(m)).name.replace(/ \(.*\)$/,''),'Contech CMP','earthwork and pricing'].join(', ')}.`:'';
   $('srcBody').innerHTML=list.map(g=>`<section class="srcg" style="--side:${g.side==='ch'?'var(--ch);--side-ink:var(--ch-ink)':g.side==='cmp'?'var(--cmp);--side-ink:var(--cmp)':'var(--muted);--side-ink:var(--fg)'}" aria-labelledby="srcg-${g.id}">
     <header><h3 id="srcg-${g.id}"><span class="swatch"></span>${esc(g.name)}</h3>${here.has(g.id)&&srcFilter!=='this'?'<span class="srcin">In this comparison</span>':''}</header>
     <p class="srcwhat">${esc(g.what)}</p>
@@ -4352,6 +4463,63 @@ window.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('costGuide').hidd
 document.querySelectorAll('input[name=chPM]').forEach(r=>r.addEventListener('change',()=>{ syncChPM(); if(r.checked&&r.value==='unit') setUnitDefaults(false); preview(); }));
 [inputs.chUnit,inputs.capUnit].forEach(el=>el.addEventListener('input',e=>{ if(e.isTrusted) unitEdited=true; }));
 
+/* ================= INSTALLATION RATE ================= */
+[['lrU','lr','ch'],['crU','cr','cmp']].forEach(([name,key,side])=>document.querySelectorAll(`input[name=${name}]`).forEach(r=>r.addEventListener('change',()=>{
+  if(!r.checked) return; const sp=rateSpec(side,inputs.model.value), x=parseFloat(inputs[key].value);
+  if(isFinite(x)&&sp.lf) inputs[key].value=r.value==='lf'?Math.round(x*sp.lf):Math.round(x/sp.lf*10)/10;
+  preview(); })));
+
+/* ================= CONTECH-ONLY MODE ================= */
+function syncSolo(){ const solo=!$('inCompare').checked; document.body.classList.toggle('solo',solo);
+  $('start').textContent=solo?'Start animation':'Start animated comparison';
+  $('cmpSwHint').textContent=solo?'Off: pricing Contech CMP on its own. The comparable product’s inputs are kept for when you turn this back on.':'On: Contech CMP side by side with a comparable product. Turn off to price Contech CMP on its own.'; }
+$('inCompare').addEventListener('change',()=>{ preview(); });
+function openSummarySolo(){
+  const CM=W.CM, ex=params.exc/27, st=params.stone/27, tot=finalTotal(CM,'cmp'), nCm=CM.dia+'″ '+CM.wallName+' CMP';
+  const cf=v=>Math.round(v).toLocaleString()+' cf', sf=v=>Math.round(v).toLocaleString()+' sf';
+  $('sumTitle').textContent='Installed cost summary';
+  const pp=CM.prodVol/CM.storage*100;
+  $('sumScore').classList.add('solo');
+  $('sumScore').innerHTML=`<div class="lead" style="--side:var(--cmp)"><span class="who">Contech ${nCm}</span><span class="n">${fmt$(tot)}<small>total installed</small></span>
+    <span class="tot"><b>$${(tot/CM.storage).toFixed(2)}/cf</b> · ${cf(CM.storage)} stored · ${sf(CM.area)} · ${CM.t4.toFixed(1)} crew-hr</span>
+    <div class="brk" title="Storage breakdown"><div class="brkbar"><i style="width:${pp.toFixed(1)}%"></i><u style="width:${(100-pp).toFixed(1)}%"></u></div>
+    <div class="brkleg"><span><em class="k1"></em>Pipe ${cf(CM.prodVol)} (${pp.toFixed(0)}%)</span><span><em class="k2"></em>Stone ${cf(CM.storage-CM.prodVol)} (${(100-pp).toFixed(0)}%)</span></div></div></div>`;
+  $('sumVerdict').innerHTML=`<b>Contech ${nCm}</b> stores <b>${cf(CM.storage)}</b> for <b>${fmt$(tot)}</b> installed (<b>$${(tot/CM.storage).toFixed(2)}/cf</b>) on <b>${sf(CM.area)}</b>, built in <b>${CM.t4.toFixed(1)} crew-hours</b>.`;
+  const rows=[
+    ['Project total','Excavation + stone + material + accessories',fmt$(tot),1],
+    ['Cost per cf stored','Total ÷ installed storage','$'+(tot/CM.storage).toFixed(2)],
+    ['Storage installed','Pipe + stone void storage',cf(CM.storage)],
+    ['Storage in pipe','Inside the pipe',cf(CM.prodVol)],
+    ['Storage in stone',`${Math.round(CM.void*100)}% voids of the surrounding stone`,cf(CM.storage-CM.prodVol)],
+    ['Bed footprint','Land used',sf(CM.area)],
+    ['Excavation footprint','Top of cut incl. side excavation'+(GEO.ow||GEO.sl?', overdig & slopes':''),sf(CM.topArea)],
+    ['Storage per sf','How hard the land works',(CM.storage/CM.area).toFixed(2)+' cf/sf'],
+    ['Excavation','Total cut incl. side excavation'+(GEO.ow||GEO.sl||GEO.uc?', overdig':''),cf(CM.exc)],
+    ['Dig depth','Bedding + pipe + cover'+(GEO.uc?' + undercut':''),CM.digD.toFixed(2)+' ft'],
+    ['Excavation cost','@ '+fmtP(params.exc)+'/cy',fmt$(CM.exc*ex)],
+    ['New stone','Imported backfill',cf(CM.stone)],
+    ['Stone cost','@ '+fmtP(params.stone)+'/cy',fmt$(CM.stone*st)],
+    ['Material cost',matDesc('cmp'),fmt$(matCost(CM,'cmp'))],
+    ['Accessories & connections',(ACCST.use==='det'?'Detention':'Infiltration')+' · budget prices',fmt$(accCost(CM,'cmp'))],
+    ['Install duration','Crew hours, dig to backfill · installing '+rateTxt('cmp'),CM.t4.toFixed(1)+' hr'],
+    ['Pipe to set','20 ft sticks',CM.n.toLocaleString()]];
+  $('sumRows').innerHTML=`<div class="sumhead solo"><span>Measure</span><span class="r">Contech ${esc(nCm)}</span></div>`
+    +rows.map(([k,sub,val,key])=>`<div class="srow solo${key?' key':''}"><div class="lbl">${k}<small>${esc(sub)}</small></div><div class="v r">${val}</div></div>`).join('');
+  $('sumCip').hidden=true;
+  { const r=accRows(CM,'cmp').filter(x=>x.on), inSys=accRows(CM,'cmp').filter(x=>x.it.sys&&!x.on).map(x=>x.it.name.toLowerCase());
+    const tbl=r.length?`<table class="acct"><tbody>${r.map(x=>`<tr><td>${x.it.name}</td><td class="num">${Math.round(x.qty).toLocaleString()} ${x.it.unit}</td><td class="num">@ ${x.price<10?'$'+x.price.toFixed(2):fmt$(x.price)}</td><td class="num">${fmt$(x.cost)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="3">Accessories total</td><td class="num">${fmt$(r.reduce((a,x)=>a+x.cost,0))}</td></tr></tfoot></table>`:'<p class="hint2">None priced</p>';
+    $('sumAcc').innerHTML=`<h3>Accessories &amp; connections<span>${ACCST.use==='det'?'Detention':'Infiltration'} · budget unit prices, replace with quotes</span></h3><div><b class="hd r">Contech ${esc(nCm)}</b>${tbl}${inSys.length?`<p class="hint2">Included in the CMP $/cf (not added): ${inSys.join(', ')}.</p>`:''}</div>`; }
+  document.querySelector('#summary .legend2').hidden=true;
+  $('sumMeta').textContent=[params.mode==='footprint'?`${fpDesc(params)}`:`${Math.round(params.req).toLocaleString()} cf required`,
+    `${params.depth} ft available depth`,`Excavation ${fmtP(params.exc)}/cy`,`Stone ${fmtP(params.stone)}/cy`,(ACCST.use==='det'?'Detention':'Infiltration'),
+    `Contech ${CM.dia}″ CMP ${params.cmpPM==='total'?fmt$(params.cmpTot)+' total':fmtP(params.cmp)+'/cf'}`,...(params.cv!==POROSITY?[`Stone voids ${Math.round(params.cv*100)}%`]:[]),
+    ...(params.ow?[`Overdig ${params.ow} ft/side`]:[]),...(params.sl?[SLOPES[params.sl].split(' (')[0]+' slopes']:[]),...(params.uc?[`${Math.round(params.uc*12)}″ undercut`]:[]),
+    new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})].join(' · ');
+  { const pn=$('inProj').value.trim(); $('sumProj').textContent=pn; $('sumProj').hidden=!pn; }
+  $('summary').hidden=false;
+  try{ $('sumClose').focus({preventScroll:true}); }catch(e){}
+}
+
 /* ================= LOOP ================= */
 let lastClock=performance.now()/1000;
 function frame(){
@@ -4368,7 +4536,10 @@ function frame(){
       const done=t>=CH.t4&&t>=CM.t4;
       if($('analyze').hidden===done) $('analyze').hidden=!done;
       $('summaryBtn').classList.toggle('glow',done);
-      if(done){
+      if(params.solo){ const fm=finalTotal(CM,'cmp');
+        if(t>=CM.t4) b.innerHTML=`Contech crew finished at hour <b>${CM.t4.toFixed(1)}</b> · installed cost <b>${fmt$(fm)}</b> · <b>$${(fm/CM.storage).toFixed(2)}/cf</b> · <b>${Math.round(CM.area).toLocaleString()} sf</b>`;
+        else if(t>0.05) b.innerHTML=`Contech crew at hour <b>${t.toFixed(1)}</b> · cost so far <b>${fmt$(tm)}</b>`; }
+      else if(done){
         const fc=finalTotal(CH,'ch'), fm=finalTotal(CM,'cmp'), diff=fc-fm;
         const firstName=CM.t4<=CH.t4?'CMP':CH.model;
         if(params.mode==='footprint'){
